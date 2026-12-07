@@ -1,0 +1,46 @@
+# 模型权重与检查点
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.engine
+weights/
+checkpoints/
+
+# 数据集与大型数据文件
+data/
+dataset/
+datasets/
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+*.bag
+*.mcap
+
+# 压缩归档与生成产物
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+outputs/
+artifacts/
+
+# Python 缓存和虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# 本地配置、日志与系统文件
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,943 @@
+{
+  "track": "Track A: Sparsh on Vertax/TacVerse_OXT (XTac-UMI-G1)",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "vram_gb": 15.64,
+    "sm_capability": [
+      7,
+      5
+    ],
+    "amp_dtype": "torch.float16"
+  },
+  "sparsh_commit": "fee6a05a97330eca014b59c71ac41596fe3974a7",
+  "license_note": "facebook/sparsh-dino-base and sparsh-dinov2-base are CC BY-NC 4.0 (research / non-commercial).",
+  "data_summary": {
+    "num_tasks": 3,
+    "num_zarr_stores": 3,
+    "total_episodes": 31,
+    "total_frames": 26694,
+    "raw_tactile_per_step_shapes": [
+      [
+        2,
+        400,
+        700,
+        3
+      ]
+    ]
+  },
+  "raw_tactile_hw": [
+    400,
+    700
+  ],
+  "sealed_episodes_used": 0,
+  "selected_ssl_preprocessing": {
+    "diff_mode": "bg_diff",
+    "geom_mode": "official_43"
+  },
+  "phase_a1_frozen_ablation": {
+    "baselines": {
+      "constant_mean": {
+        "probe1_grip_mae": 0.28092509508132935,
+        "probe1_grip_r2": -8.344650268554688e-07,
+        "probe1_cls_acc": 0.49666666666666665,
+        "probe1_cls_f1": 0.0,
+        "probe2_dgrip_mae": 0.014162546955049038,
+        "probe2_dgrip_r2": -0.0007035732269287109,
+        "probe2_dwrist_mae": 0.004943660460412502,
+        "probe2_dwrist_r2": -0.0011773109436035156
+      },
+      "state_only_ridge": {
+        "probe2_dgrip": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.013986053876578808,
+          "dev_mae": 0.014189562760293484,
+          "dev_r2": 1.895427703857422e-05
+        },
+        "probe2_dwrist": {
+          "best_alpha": 1.0,
+          "train_cv_mae": 0.0047750454396009445,
+          "dev_mae": 0.004202466923743486,
+          "dev_r2": 0.19479399919509888
+        }
+      }
+    },
+    "pixel_baselines": {
+      "pixel8x8_raw_rectify": {
+        "label": "pixel8x8_raw_rectify",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 768,
+        "probe1_grip_reg": {
+          "best_alpha": 10.0,
+          "train_cv_mae": 0.20609232783317566,
+          "dev_mae": 0.19291824102401733,
+          "dev_r2": 0.45559364557266235
+        },
+        "probe1_grip_cls": {
+          "best_C": 1.0,
+          "dev_auroc": 0.9542090759589315,
+          "dev_f1": 0.8697123519458545
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.01407420945664247,
+          "dev_mae": 0.014246921986341476,
+          "dev_r2": -0.0015513896942138672
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014072561326126257,
+          "dev_mae": 0.014233415946364403,
+          "dev_r2": -0.0005929470062255859
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 10.0,
+          "train_cv_mae": 0.0049583289461831255,
+          "dev_mae": 0.0046164654195308685,
+          "dev_r2": 0.08035719394683838
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 10.0,
+          "train_cv_mae": 0.004791192089517911,
+          "dev_mae": 0.004399340134114027,
+          "dev_r2": 0.15106767416000366
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.2870546281337738,
+          "dev_mae": 0.2814963161945343,
+          "dev_r2": -0.0036067962646484375
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014415575191378593,
+          "dev_mae": 0.014170262031257153,
+          "dev_r2": 0.0026063919067382812
+        }
+      },
+      "pixel8x8_bg_diff": {
+        "label": "pixel8x8_bg_diff",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 768,
+        "probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.23126340409119925,
+          "dev_mae": 0.21819448471069336,
+          "dev_r2": 0.33057552576065063
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.001,
+          "dev_auroc": 0.8751388950620027,
+          "dev_f1": 0.8246628131021194
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.01445399628331264,
+          "dev_mae": 0.014629988931119442,
+          "dev_r2": 0.03170269727706909
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.01447514941294988,
+          "dev_mae": 0.01464465819299221,
+          "dev_r2": 0.03178149461746216
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.00506341177970171,
+          "dev_mae": 0.004625684581696987,
+          "dev_r2": 0.09159237146377563
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.005056393177558978,
+          "dev_mae": 0.0046033794060349464,
+          "dev_r2": 0.09967589378356934
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.28959619005521137,
+          "dev_mae": 0.28217920660972595,
+          "dev_r2": -0.015520930290222168
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014739198920627436,
+          "dev_mae": 0.014748153276741505,
+          "dev_r2": -0.013287544250488281
+        }
+      }
+    },
+    "frozen_models": {
+      "dino_raw_official43_spatial2x2": {
+        "label": "dino_raw_official43_spatial2x2",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 6144,
+        "probe1_grip_reg": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.1866233746210734,
+          "dev_mae": 0.1681727170944214,
+          "dev_r2": 0.5426950454711914
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.1,
+          "dev_auroc": 0.9581203609049291,
+          "dev_f1": 0.9023569023569024
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014135577095051607,
+          "dev_mae": 0.014416554942727089,
+          "dev_r2": 0.00875633955001831
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014139309835930666,
+          "dev_mae": 0.014412771910429,
+          "dev_r2": 0.009458661079406738
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.0048003542857865495,
+          "dev_mae": 0.004347465932369232,
+          "dev_r2": 0.17424160242080688
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004788906313478947,
+          "dev_mae": 0.004280779976397753,
+          "dev_r2": 0.19744843244552612
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.28978660702705383,
+          "dev_mae": 0.28303655982017517,
+          "dev_r2": -0.019012808799743652
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015169724511603514,
+          "dev_mae": 0.014828491024672985,
+          "dev_r2": 0.003322422504425049
+        }
+      },
+      "dino_raw_official43_global": {
+        "label": "dino_raw_official43_global",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 1536,
+        "probe1_grip_reg": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.19199325144290924,
+          "dev_mae": 0.1667269766330719,
+          "dev_r2": 0.5453567504882812
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.1,
+          "dev_auroc": 0.9605760256011378,
+          "dev_f1": 0.891846921797005
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014071105668942133,
+          "dev_mae": 0.0143396882340312,
+          "dev_r2": 0.00196915864944458
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014071121501425901,
+          "dev_mae": 0.01432692538946867,
+          "dev_r2": 0.002798736095428467
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.004860859829932451,
+          "dev_mae": 0.004451304208487272,
+          "dev_r2": 0.11853194236755371
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.004793529553959767,
+          "dev_mae": 0.004344406072050333,
+          "dev_r2": 0.1452937126159668
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.28817303975423175,
+          "dev_mae": 0.2821851968765259,
+          "dev_r2": -0.007561087608337402
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014690009877085686,
+          "dev_mae": 0.014508047141134739,
+          "dev_r2": 0.000586390495300293
+        }
+      },
+      "dino_diff_official43_spatial2x2": {
+        "label": "dino_diff_official43_spatial2x2",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 6144,
+        "probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.16621061166127524,
+          "dev_mae": 0.14903630316257477,
+          "dev_r2": 0.5720847845077515
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.001,
+          "dev_auroc": 0.935841592959687,
+          "dev_f1": 0.8828828828828829
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.01534890445570151,
+          "dev_mae": 0.015531692653894424,
+          "dev_r2": 0.10497057437896729
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015343603678047657,
+          "dev_mae": 0.01550825871527195,
+          "dev_r2": 0.10823321342468262
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.00480786245316267,
+          "dev_mae": 0.004169524647295475,
+          "dev_r2": 0.18941724300384521
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.004807031558205684,
+          "dev_mae": 0.00416215555742383,
+          "dev_r2": 0.19051021337509155
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.29548199971516925,
+          "dev_mae": 0.2829611599445343,
+          "dev_r2": -0.01983058452606201
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.01667864869038264,
+          "dev_mae": 0.016577858477830887,
+          "dev_r2": -0.04511880874633789
+        }
+      },
+      "dino_diff_official43_global": {
+        "label": "dino_diff_official43_global",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 1536,
+        "probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.1674894541501999,
+          "dev_mae": 0.1478801965713501,
+          "dev_r2": 0.5733828544616699
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.001,
+          "dev_auroc": 0.9426307835903818,
+          "dev_f1": 0.8727272727272727
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014848689238230387,
+          "dev_mae": 0.014932125806808472,
+          "dev_r2": 0.12126272916793823
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014845396392047405,
+          "dev_mae": 0.014909480698406696,
+          "dev_r2": 0.12430620193481445
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004779716022312641,
+          "dev_mae": 0.0043362583965063095,
+          "dev_r2": 0.13124191761016846
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004783806235839923,
+          "dev_mae": 0.004308403469622135,
+          "dev_r2": 0.13842791318893433
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.29051236311594647,
+          "dev_mae": 0.2794323265552521,
+          "dev_r2": -0.0030434131622314453
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015239475294947624,
+          "dev_mae": 0.015249110758304596,
+          "dev_r2": -0.013187646865844727
+        }
+      },
+      "dinov2_raw_official43_spatial2x2": {
+        "label": "dinov2_raw_official43_spatial2x2",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 6144,
+        "probe1_grip_reg": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.19258593519528708,
+          "dev_mae": 0.1656261533498764,
+          "dev_r2": 0.5443049669265747
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.1,
+          "dev_auroc": 0.9557980354682428,
+          "dev_f1": 0.8985024958402662
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.01412224272886912,
+          "dev_mae": 0.014497092925012112,
+          "dev_r2": 0.0057708024978637695
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014128139242529869,
+          "dev_mae": 0.014490408822894096,
+          "dev_r2": 0.006474733352661133
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.0048226481303572655,
+          "dev_mae": 0.004391983151435852,
+          "dev_r2": 0.15300416946411133
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004809346670905749,
+          "dev_mae": 0.004322244320064783,
+          "dev_r2": 0.1758406162261963
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.2899808883666992,
+          "dev_mae": 0.2828902304172516,
+          "dev_r2": -0.018985271453857422
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015119296809037527,
+          "dev_mae": 0.014975671656429768,
+          "dev_r2": 0.0005698204040527344
+        }
+      },
+      "dinov2_raw_official43_global": {
+        "label": "dinov2_raw_official43_global",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 1536,
+        "probe1_grip_reg": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.2006882925828298,
+          "dev_mae": 0.17190630733966827,
+          "dev_r2": 0.525015652179718
+        },
+        "probe1_grip_cls": {
+          "best_C": 1.0,
+          "dev_auroc": 0.9553980176896751,
+          "dev_f1": 0.8844221105527639
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014075455255806446,
+          "dev_mae": 0.014340202324092388,
+          "dev_r2": 0.0005051493644714355
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.0140770577515165,
+          "dev_mae": 0.014329765923321247,
+          "dev_r2": 0.0013502240180969238
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.004854799713939428,
+          "dev_mae": 0.004461124539375305,
+          "dev_r2": 0.13956499099731445
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.004804789709548156,
+          "dev_mae": 0.004351373296231031,
+          "dev_r2": 0.17939841747283936
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.2886333366235097,
+          "dev_mae": 0.2817823886871338,
+          "dev_r2": -0.008383870124816895
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014677637256681919,
+          "dev_mae": 0.014507615938782692,
+          "dev_r2": 0.0029601454734802246
+        }
+      },
+      "dinov2_diff_official43_spatial2x2": {
+        "label": "dinov2_diff_official43_spatial2x2",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 6144,
+        "probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.17726625998814902,
+          "dev_mae": 0.16282062232494354,
+          "dev_r2": 0.5028328895568848
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.001,
+          "dev_auroc": 0.9229410196008712,
+          "dev_f1": 0.8848263254113345
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015218747158845266,
+          "dev_mae": 0.01586138643324375,
+          "dev_r2": 0.09494924545288086
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015231374651193619,
+          "dev_mae": 0.015847064554691315,
+          "dev_r2": 0.09828263521194458
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.004771142732352018,
+          "dev_mae": 0.00419238954782486,
+          "dev_r2": 0.2145681381225586
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.004769421803454558,
+          "dev_mae": 0.004183206707239151,
+          "dev_r2": 0.21681392192840576
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.2940059204896291,
+          "dev_mae": 0.28224676847457886,
+          "dev_r2": -0.025615692138671875
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.015993697568774223,
+          "dev_mae": 0.015904095023870468,
+          "dev_r2": -0.026604890823364258
+        }
+      },
+      "dinov2_diff_official43_global": {
+        "label": "dinov2_diff_official43_global",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 1536,
+        "probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.17905467251936594,
+          "dev_mae": 0.16383738815784454,
+          "dev_r2": 0.49506354331970215
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.001,
+          "dev_auroc": 0.9229965776256722,
+          "dev_f1": 0.8770642201834863
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014710607938468456,
+          "dev_mae": 0.0152136767283082,
+          "dev_r2": 0.09324294328689575
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014734014868736267,
+          "dev_mae": 0.015212682075798512,
+          "dev_r2": 0.0954364538192749
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004743449700375398,
+          "dev_mae": 0.004304768983274698,
+          "dev_r2": 0.2047184705734253
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.0047345771454274654,
+          "dev_mae": 0.004249666351824999,
+          "dev_r2": 0.21923744678497314
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.28973724444707233,
+          "dev_mae": 0.28048402070999146,
+          "dev_r2": -0.004950881004333496
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014963709438840548,
+          "dev_mae": 0.015045485459268093,
+          "dev_r2": -0.010394930839538574
+        }
+      },
+      "dino_raw_direct320x240_spatial2x2": {
+        "label": "dino_raw_direct320x240_spatial2x2",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 6144,
+        "probe1_grip_reg": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.18846888840198517,
+          "dev_mae": 0.16349464654922485,
+          "dev_r2": 0.5541670918464661
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.1,
+          "dev_auroc": 0.962442775234455,
+          "dev_f1": 0.9018932874354562
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014022700178126494,
+          "dev_mae": 0.014372838661074638,
+          "dev_r2": 0.009255290031433105
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014022620705266794,
+          "dev_mae": 0.01437282282859087,
+          "dev_r2": 0.009900331497192383
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004722107667475939,
+          "dev_mae": 0.0043787285685539246,
+          "dev_r2": 0.16496175527572632
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.004700742041071256,
+          "dev_mae": 0.0043065049685537815,
+          "dev_r2": 0.1879425048828125
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.2894234557946523,
+          "dev_mae": 0.2835825979709625,
+          "dev_r2": -0.01734292507171631
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.0150649668648839,
+          "dev_mae": 0.014752006158232689,
+          "dev_r2": 0.0024275779724121094
+        }
+      },
+      "dino_raw_direct320x240_global": {
+        "label": "dino_raw_direct320x240_global",
+        "n_train": 1200,
+        "n_dev": 600,
+        "feat_dim": 1536,
+        "probe1_grip_reg": {
+          "best_alpha": 1000.0,
+          "train_cv_mae": 0.19535094499588013,
+          "dev_mae": 0.17238116264343262,
+          "dev_r2": 0.5140112638473511
+        },
+        "probe1_grip_cls": {
+          "best_C": 0.1,
+          "dev_auroc": 0.9601537846126494,
+          "dev_f1": 0.899488926746167
+        },
+        "probe2_dgrip_tactile_only": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014052354109783968,
+          "dev_mae": 0.014386302791535854,
+          "dev_r2": 0.0008050203323364258
+        },
+        "probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014048588772614798,
+          "dev_mae": 0.014369002543389797,
+          "dev_r2": 0.0016745924949645996
+        },
+        "probe2_dwrist_tactile_only": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.004726334009319544,
+          "dev_mae": 0.004327866248786449,
+          "dev_r2": 0.15689617395401
+        },
+        "probe2_dwrist_state_plus_tactile": {
+          "best_alpha": 100.0,
+          "train_cv_mae": 0.004675546505798896,
+          "dev_mae": 0.004246713127940893,
+          "dev_r2": 0.1857776641845703
+        },
+        "ctrl_shuffled_probe1_grip_reg": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.2881316343943278,
+          "dev_mae": 0.28246062994003296,
+          "dev_r2": -0.008385777473449707
+        },
+        "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+          "best_alpha": 10000.0,
+          "train_cv_mae": 0.014655372127890587,
+          "dev_mae": 0.014432891272008419,
+          "dev_r2": 0.0021057724952697754
+        }
+      }
+    }
+  },
+  "phase_a2_ssl_adaptation": {
+    "ssl_steps": 400,
+    "micro_batch": 16,
+    "accum_steps": 2,
+    "effective_batch": 32,
+    "unfreeze_last_k_blocks": 4,
+    "trainable_backbone_params": 28359168,
+    "trainable_head_params": 23138560,
+    "elapsed_seconds": 426.4,
+    "initial_ssl_loss": 125.25822830200195,
+    "final_25_mean_ssl_loss": 125.98480102539062,
+    "min_ssl_loss": 124.13348388671875,
+    "block0_frozen_preserved": true,
+    "first_unfrozen_block_updated": true,
+    "last_block_updated": true,
+    "final_norm_updated": true,
+    "teacher_student_ema_diverged": true,
+    "strict_reload_verified": true,
+    "student_ckpt_path": "/content/sparsh_v2/results/sparsh_dino_xtac_student_adapted.safetensors",
+    "teacher_ckpt_path": "/content/sparsh_v2/results/sparsh_dino_xtac_teacher_adapted.safetensors",
+    "student_ckpt_sha256": "3bff8f78edab4307e872159c96ddedd05a9efa9f9eadc473b982f2fdf04438d9",
+    "teacher_ckpt_sha256": "f2d8ec3df112f6713d8dd8dbe00c340341cce2ac4b3c791a8b17a70e01f91994"
+  },
+  "phase_a3_adapted_eval": {
+    "adapted_teacher_spatial2x2": {
+      "label": "adapted_teacher_spatial2x2",
+      "n_train": 1200,
+      "n_dev": 600,
+      "feat_dim": 6144,
+      "probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.16619940102100372,
+        "dev_mae": 0.14890934526920319,
+        "dev_r2": 0.5729274749755859
+      },
+      "probe1_grip_cls": {
+        "best_C": 0.001,
+        "dev_auroc": 0.936441619627539,
+        "dev_f1": 0.8844765342960289
+      },
+      "probe2_dgrip_tactile_only": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.015324448545773825,
+        "dev_mae": 0.015529120340943336,
+        "dev_r2": 0.10465168952941895
+      },
+      "probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.015318644233047962,
+        "dev_mae": 0.0155042614787817,
+        "dev_r2": 0.10793328285217285
+      },
+      "probe2_dwrist_tactile_only": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.004811009392142296,
+        "dev_mae": 0.004169372841715813,
+        "dev_r2": 0.1889411211013794
+      },
+      "probe2_dwrist_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.0048103133837382,
+        "dev_mae": 0.004161955323070288,
+        "dev_r2": 0.19002538919448853
+      },
+      "ctrl_shuffled_probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.29543520013491315,
+        "dev_mae": 0.2831871509552002,
+        "dev_r2": -0.021221160888671875
+      },
+      "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.016675250604748726,
+        "dev_mae": 0.016559647396206856,
+        "dev_r2": -0.045241355895996094
+      }
+    },
+    "adapted_teacher_global": {
+      "label": "adapted_teacher_global",
+      "n_train": 1200,
+      "n_dev": 600,
+      "feat_dim": 1536,
+      "probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.1674718608458837,
+        "dev_mae": 0.14785954356193542,
+        "dev_r2": 0.5733695030212402
+      },
+      "probe1_grip_cls": {
+        "best_C": 0.001,
+        "dev_auroc": 0.9430196897639895,
+        "dev_f1": 0.8727272727272727
+      },
+      "probe2_dgrip_tactile_only": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.014846061045924822,
+        "dev_mae": 0.014932041056454182,
+        "dev_r2": 0.12123584747314453
+      },
+      "probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.014841873509188494,
+        "dev_mae": 0.014908676035702229,
+        "dev_r2": 0.12429308891296387
+      },
+      "probe2_dwrist_tactile_only": {
+        "best_alpha": 1000.0,
+        "train_cv_mae": 0.004779558939238389,
+        "dev_mae": 0.004331248812377453,
+        "dev_r2": 0.1319190263748169
+      },
+      "probe2_dwrist_state_plus_tactile": {
+        "best_alpha": 1000.0,
+        "train_cv_mae": 0.0047839307226240635,
+        "dev_mae": 0.00430400762706995,
+        "dev_r2": 0.13908368349075317
+      },
+      "ctrl_shuffled_probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.29054487744967145,
+        "dev_mae": 0.27952149510383606,
+        "dev_r2": -0.0036077499389648438
+      },
+      "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.015238999699552854,
+        "dev_mae": 0.015239393338561058,
+        "dev_r2": -0.0133514404296875
+      }
+    },
+    "adapted_student_spatial2x2": {
+      "label": "adapted_student_spatial2x2",
+      "n_train": 1200,
+      "n_dev": 600,
+      "feat_dim": 6144,
+      "probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.16610759496688843,
+        "dev_mae": 0.14864449203014374,
+        "dev_r2": 0.5746936798095703
+      },
+      "probe1_grip_cls": {
+        "best_C": 0.001,
+        "dev_auroc": 0.9375305569136406,
+        "dev_f1": 0.8824593128390597
+      },
+      "probe2_dgrip_tactile_only": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.015299781846503416,
+        "dev_mae": 0.015526195988059044,
+        "dev_r2": 0.10450470447540283
+      },
+      "probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.015294308463732401,
+        "dev_mae": 0.015500823967158794,
+        "dev_r2": 0.10781198740005493
+      },
+      "probe2_dwrist_tactile_only": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.004813228423396747,
+        "dev_mae": 0.004168281331658363,
+        "dev_r2": 0.18899589776992798
+      },
+      "probe2_dwrist_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.004812674596905708,
+        "dev_mae": 0.004160676151514053,
+        "dev_r2": 0.19007211923599243
+      },
+      "ctrl_shuffled_probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.29535510142644245,
+        "dev_mae": 0.28340861201286316,
+        "dev_r2": -0.022469043731689453
+      },
+      "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.016668427114685375,
+        "dev_mae": 0.016539331525564194,
+        "dev_r2": -0.045444607734680176
+      }
+    },
+    "adapted_student_global": {
+      "label": "adapted_student_global",
+      "n_train": 1200,
+      "n_dev": 600,
+      "feat_dim": 1536,
+      "probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.16734862824281058,
+        "dev_mae": 0.1476939618587494,
+        "dev_r2": 0.5741949081420898
+      },
+      "probe1_grip_cls": {
+        "best_C": 0.001,
+        "dev_auroc": 0.9435530468020801,
+        "dev_f1": 0.8747731397459165
+      },
+      "probe2_dgrip_tactile_only": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.014840130073328813,
+        "dev_mae": 0.014933529309928417,
+        "dev_r2": 0.12135803699493408
+      },
+      "probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.014835254910091559,
+        "dev_mae": 0.014908581040799618,
+        "dev_r2": 0.1244438886642456
+      },
+      "probe2_dwrist_tactile_only": {
+        "best_alpha": 1000.0,
+        "train_cv_mae": 0.004778268126149972,
+        "dev_mae": 0.004322201479226351,
+        "dev_r2": 0.1341381072998047
+      },
+      "probe2_dwrist_state_plus_tactile": {
+        "best_alpha": 1000.0,
+        "train_cv_mae": 0.004782893229275942,
+        "dev_mae": 0.004297140520066023,
+        "dev_r2": 0.14127492904663086
+      },
+      "ctrl_shuffled_probe1_grip_reg": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.29055925210316974,
+        "dev_mae": 0.2796292006969452,
+        "dev_r2": -0.004163861274719238
+      },
+      "ctrl_shuffled_probe2_dgrip_state_plus_tactile": {
+        "best_alpha": 10000.0,
+        "train_cv_mae": 0.015238026777903238,
+        "dev_mae": 0.015233990736305714,
+        "dev_r2": -0.013630032539367676
+      }
+    }
+  }
+}

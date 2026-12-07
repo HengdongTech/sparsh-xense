@@ -1,0 +1,224 @@
+{
+  "task": "xtac-umi-g1-block-to-box",
+  "episode": 0,
+  "split": "train",
+  "split_sha256": "910d2b53c90837a31ea4fc01736d85aafd177930a36f45cf79622d3159d692c4",
+  "data_audit_sha256": "2c83b3fed24c54fe7bee838782cf648ac755f85e9e59d5364a7d287b0e18c601",
+  "zip_sha256": "1ca1c6aec7a146b2bbf7d15e46e2eabaec2bfef460fb848626f40b316032e76e",
+  "codec_zarr3_sha256": "9254db2dec3554581bb1de84a08bb3f216678f87ae2a874f8b5aae92df292687",
+  "sparsh_commit": "fee6a05a97330eca014b59c71ac41596fe3974a7",
+  "tactile_key": "right_tactile_data_gripper",
+  "samples": [
+    {
+      "frame": 3,
+      "previous": 0,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 3,
+      "previous": 0,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 7,
+      "previous": 4,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 7,
+      "previous": 4,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 11,
+      "previous": 8,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 11,
+      "previous": 8,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 15,
+      "previous": 12,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 15,
+      "previous": 12,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 19,
+      "previous": 16,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 19,
+      "previous": 16,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 23,
+      "previous": 20,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 23,
+      "previous": 20,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 27,
+      "previous": 24,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 27,
+      "previous": 24,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 31,
+      "previous": 28,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 31,
+      "previous": 28,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 35,
+      "previous": 32,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 35,
+      "previous": 32,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 39,
+      "previous": 36,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 39,
+      "previous": 36,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 43,
+      "previous": 40,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 43,
+      "previous": 40,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 47,
+      "previous": 44,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 47,
+      "previous": 44,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 51,
+      "previous": 48,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 51,
+      "previous": 48,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 55,
+      "previous": 52,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 55,
+      "previous": 52,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 59,
+      "previous": 56,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 59,
+      "previous": 56,
+      "background": 0,
+      "finger": 1
+    },
+    {
+      "frame": 63,
+      "previous": 60,
+      "background": 0,
+      "finger": 0
+    },
+    {
+      "frame": 63,
+      "previous": 60,
+      "background": 0,
+      "finger": 1
+    }
+  ],
+  "shape": [
+    32,
+    6,
+    320,
+    240
+  ],
+  "optimizer_updates": 0,
+  "forward": {
+    "status": "REAL_TRAIN_BATCH_FORWARD_ONLY",
+    "device": "cpu",
+    "dtype": "float32",
+    "student_sha256": "3bff8f78edab4307e872159c96ddedd05a9efa9f9eadc473b982f2fdf04438d9",
+    "token_shape": [
+      32,
+      300,
+      768
+    ],
+    "finite_values": 7372800
+  }
+}

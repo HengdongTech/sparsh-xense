@@ -1,0 +1,139 @@
+{
+  "status": "METADATA_ONLY",
+  "split_sha256": "910d2b53c90837a31ea4fc01736d85aafd177930a36f45cf79622d3159d692c4",
+  "data_audit_sha256": "2c83b3fed24c54fe7bee838782cf648ac755f85e9e59d5364a7d287b0e18c601",
+  "episode_columns": [
+    "episode",
+    "start_inclusive",
+    "end_exclusive"
+  ],
+  "per_episode_batch": {
+    "frame_offset": 3,
+    "frame_stride": 4,
+    "previous_delta": 3,
+    "frames": 16,
+    "fingers_per_frame": 2,
+    "pairs": 32
+  },
+  "zip_bytes_verified": 0,
+  "real_train_batches": 0,
+  "optimizer_updates": 0,
+  "tasks": [
+    {
+      "task": "xtac-umi-g1-insert-rubber-stopper",
+      "zip": "xtac-umi-g1-insert-rubber-stopper.zip",
+      "zip_sha256": "86119ade55c52ef9cd5132fd1017f0841e03ec71530377f22bfdcc45057c3644",
+      "candidate_train_episodes": [
+        [
+          0,
+          0,
+          874
+        ],
+        [
+          2,
+          1367,
+          1866
+        ],
+        [
+          3,
+          1866,
+          2376
+        ],
+        [
+          5,
+          2953,
+          3748
+        ],
+        [
+          6,
+          3748,
+          4369
+        ],
+        [
+          7,
+          4369,
+          5057
+        ]
+      ]
+    },
+    {
+      "task": "xtac-umi-g1-stack-three-blocks",
+      "zip": "xtac-umi-g1-stack-three-blocks.zip",
+      "zip_sha256": "e1c349a1155b11f80fe0c72bb77dd3fc92d412e1170a49a40e39e0ea0254904d",
+      "candidate_train_episodes": [
+        [
+          2,
+          1484,
+          2226
+        ],
+        [
+          4,
+          2947,
+          3571
+        ],
+        [
+          5,
+          3571,
+          4240
+        ],
+        [
+          6,
+          4240,
+          4925
+        ],
+        [
+          8,
+          5569,
+          6256
+        ],
+        [
+          9,
+          6256,
+          6990
+        ]
+      ]
+    },
+    {
+      "task": "xtac-umi-g1-block-to-box",
+      "zip": "xtac-umi-g1-block-to-box.zip",
+      "zip_sha256": "1ca1c6aec7a146b2bbf7d15e46e2eabaec2bfef460fb848626f40b316032e76e",
+      "candidate_train_episodes": [
+        [
+          0,
+          0,
+          1250
+        ],
+        [
+          4,
+          4788,
+          6024
+        ],
+        [
+          5,
+          6024,
+          7093
+        ],
+        [
+          7,
+          8374,
+          9560
+        ],
+        [
+          8,
+          9560,
+          10940
+        ],
+        [
+          9,
+          10940,
+          12213
+        ],
+        [
+          10,
+          12213,
+          13500
+        ]
+      ]
+    }
+  ]
+}
