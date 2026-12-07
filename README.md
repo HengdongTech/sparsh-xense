@@ -1,6 +1,8 @@
 # Sparsh-Xense 实验记录
 
-最新更新：**2026-12-07**。新增 [RTX 4090 上的 14 任务 Head-view 适配与诊断](04_head_view_ssl_20261207/README.md)。
+最新更新：**2026-12-08**。新增 [RTX 4090 上的 14 任务 Head-view 适配与诊断](04_head_view_ssl_20261207/README.md)。
+
+完整图文说明：[Markdown](04_head_view_ssl_20261207/docs/Sparsh-DINO-完整架构与训练说明-20261207.md) · [离线 HTML](04_head_view_ssl_20261207/docs/Sparsh-DINO-完整架构与训练说明-20261207.html)（下载后浏览器打开；内嵌全部 7 张图）。
 
 - **训练已完成**：从官方 Sparsh DINO 基座开始，14 个数据集各采样 3,000 对，共 42,000 对；5,000 步、有效 batch 32、BF16，最终编码器严格重载通过。
 - **完整损失记录**：[5,000 步曲线](04_head_view_ssl_20261207/figures/loss-5000-steps.svg)，末 500 步均值 64.97（12 个视图配对交叉熵的和）。

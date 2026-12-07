@@ -2,6 +2,13 @@
 
 本目录记录 2026 年 12 月 7 日在实验室 RTX 4090 上完成的实验。原有 Colab/OXT 的 400 步实验保留在 `01_checkpoints_and_colab_v2/`；本次使用新数据，从官方 `facebook/sparsh-dino-base` 权重开始，不是从旧实验第 401 步续训。
 
+## 完整架构与训练说明（2026-12-08 更新）
+
+- [Markdown 单文件文档](docs/Sparsh-DINO-完整架构与训练说明-20261207.md)
+- [离线 HTML 单文件文档](docs/Sparsh-DINO-完整架构与训练说明-20261207.html)：下载后用浏览器打开。
+
+两份文档均内嵌 7 张图，包含 Teacher/Student 架构、两帧六通道输入、300 个 patch token、全局/局部视图、65,536 维投影、训练循环与 Teacher 熵/KL。GitHub 网页可能不渲染 Markdown 中的 data URI 图片；请下载离线 HTML 查看完整图文。文件名日期对应实验日期，正文标明最新修订日期。
+
 ## 结果
 
 - 14/14 数据集在下载时固定到 [`revisions.tsv`](revisions.tsv) 中的提交。全部文件名与大小已对照 Hugging Face 验证；并未对整个数据集做逐文件哈希检查。
