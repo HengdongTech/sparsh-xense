@@ -1,6 +1,10 @@
 # Sparsh-Xense 实验记录
 
-最新更新：**2026-12-08**。新增 [RTX 4090 上的 14 任务 Head-view 适配与诊断](04_head_view_ssl_20261207/README.md)。
+最新更新：**2026-12-08**。已启动 [RTX 4090 全 12 个 block、150 epoch 的新训练](05_head_view_ssl_full12_150ep_20261208/README.md)：batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并接入独立的 ViT 在线重建探针。训练目标为 23,400 步；代码、实际配置、episode 划分和启动验证记录见新目录。
+
+本轮保留兼容预训练权重的 **ViT-B/16**，使用用户接受的 ViT 重建 decoder；150 epoch 针对固定 episode 划分后的缓存训练样本。与论文表中的 ViT-B/14、DPT decoder 和 8 张 A100 配置存在差异。Git 中的进度文件是提交时快照，实时状态以实验室机器日志为准。
+
+下列结果对应 [2026-12-07 已完成的 5,000 步实验与诊断](04_head_view_ssl_20261207/README.md)。
 
 完整图文说明：[Markdown](04_head_view_ssl_20261207/docs/Sparsh-DINO-完整架构与训练说明-20261207.md) · [离线 HTML](04_head_view_ssl_20261207/docs/Sparsh-DINO-完整架构与训练说明-20261207.html)（下载后浏览器打开；内嵌全部 7 张图）。
 

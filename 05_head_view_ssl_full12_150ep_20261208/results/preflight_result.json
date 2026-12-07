@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "batch": 216,
+  "resume_from_step": 2,
+  "resume_completed_step": 3,
+  "all_12_blocks_updated": true,
+  "probe_encoder_grad_isolated": true,
+  "training_checkpoint": "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/ssl-run-20261208-full12-150ep/smoke-resume/training_state_latest.pt",
+  "checked_at": "2026-12-08T01:27:01+0800"
+}

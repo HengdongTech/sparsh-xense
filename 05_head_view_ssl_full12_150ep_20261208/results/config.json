@@ -1,0 +1,65 @@
+{
+  "epochs": 150,
+  "warmup_epochs": 30,
+  "batch": 216,
+  "effective_batch": 216,
+  "accumulation_steps": 1,
+  "steps_per_epoch": 156,
+  "total_steps": 23400,
+  "train_samples": 33586,
+  "split_counts": {
+    "train": 33586,
+    "val": 4182,
+    "test": 4232
+  },
+  "optimizer": "AdamW",
+  "lr_peak": 0.0001,
+  "lr_start": 1e-05,
+  "lr_final": 1e-06,
+  "weight_decay_cosine": [
+    0.04,
+    0.4
+  ],
+  "ema": 0.998,
+  "teacher_temp": [
+    0.04,
+    0.07
+  ],
+  "teacher_temp_warmup_epochs": 10,
+  "architecture": "ViT-B/16, 6×320×240, 1 register token, 768 dim, 65536 DINO outputs",
+  "unfrozen_blocks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "train_final_norm": true,
+  "patch_embed_and_register_frozen": true,
+  "global_views": 2,
+  "local_views": 4,
+  "loss_reduction": "12 项交叉熵之和，含相同 global 视图配对",
+  "probe": "上游 DecoderImage：ViT，192 dim，4 blocks，6 通道重建，独立 AdamW，Teacher 特征 detach",
+  "validation_panel_samples": 448,
+  "base_weights": "/home/holdon/Projects/sparsh-xense/01_checkpoints_and_colab_v2/base/dino_vitbase.safetensors",
+  "base_weights_sha256": "169262848300790daeba9f380d04c4873ec37ca25b034bb8db35e1c28cb6f956",
+  "initialization": "从官方预训练基座重新适配；随机新建 DINO head 并复制至 Teacher，不接续旧 5000 步模型。",
+  "differences_from_paper": [
+    "单 RTX 4090；保留兼容预训练权重的 ViT-B/16；用户接受 ViT 重建 decoder。",
+    "沿用现有 2 global + 4 local 视图；batch 由本机实测确定。",
+    "150 epoch 针对固定 episode 划分后的缓存样本，而非全部原始视频帧。"
+  ],
+  "epoch_definition": "训练缓存按固定 episode 划分后，每 epoch 无放回遍历训练集合；每任务原缓存最多 3000 对。",
+  "amp": "bfloat16",
+  "activation_checkpointing": true,
+  "attention": "SDPA（已验证与上游缩放注意力前向一致）",
+  "script_sha256": "b84c160097cdd8c3dce504df262e45011a680e1b4bd0a7cfd31c6b1d0dd07eda",
+  "upstream_commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+}
