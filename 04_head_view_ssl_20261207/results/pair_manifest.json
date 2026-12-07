@@ -1,0 +1,38 @@
+{
+  "pairs": 42000,
+  "per_dataset": {
+    "xtac-umi-g1-insert-divider": 3000,
+    "xtac-umi-g1-place-washer-onto-stud": 3000,
+    "xtac-umi-g1-flip-bound-document": 3000,
+    "xtac-umi-g1-remove-oring-b": 3000,
+    "xtac-umi-g1-loosen-cable-gland": 3000,
+    "xtac-umi-g1-remove-oring-a": 3000,
+    "xtac-umi-g1-insert-locating-pin-a": 3000,
+    "xtac-umi-g1-install-compression-spring-a": 3000,
+    "xtac-umi-g1-check-connector-seating": 3000,
+    "xtac-umi-g1-press-rubber-plug": 3000,
+    "xtac-umi-g1-arrange-desk-items-a": 3000,
+    "xtac-umi-g1-place-washer-with-tweezers": 3000,
+    "xtac-umi-g1-install-compression-spring-b": 3000,
+    "xtac-umi-g1-operate-tape-measure": 3000
+  },
+  "max_pairs_per_dataset": 3000,
+  "stride": 4,
+  "preprocess": "bg_diff offset 0.5, background=episode frame 0, official_43",
+  "revisions": {
+    "xtac-umi-g1-insert-divider": "4ce5bf702a85bd3ab2e29b80ef74f27d38e1dd6a",
+    "xtac-umi-g1-place-washer-onto-stud": "57868d44f7b6dad3e6e2e22d732f1de1c2b0c2ea",
+    "xtac-umi-g1-flip-bound-document": "f471fb3f16a8e17bdf74aad81012616ae149fba9",
+    "xtac-umi-g1-remove-oring-b": "250a9d068b45ce3b6d1c1be887baa73cf158c0b6",
+    "xtac-umi-g1-loosen-cable-gland": "24c2297fdac9395b1adca5cfaab1facf6d7ca05c",
+    "xtac-umi-g1-remove-oring-a": "03054ab9f0e5ae445c3f2f8b7eaad08edecdc4f4",
+    "xtac-umi-g1-insert-locating-pin-a": "df1ad30d580202f615fad2bcb9e4d1a7fc4cc1dd",
+    "xtac-umi-g1-install-compression-spring-a": "473f5885496fee03ff17aaadc6449b1138a9dc10",
+    "xtac-umi-g1-check-connector-seating": "af92f8b12e995142afb6744e7110dc1b687ce973",
+    "xtac-umi-g1-press-rubber-plug": "0c2f1caea4a0be5941c2d18361e148b47a7e19b9",
+    "xtac-umi-g1-arrange-desk-items-a": "092ecf65ddc8cf7f34febedf8e3beaf27bb30f24",
+    "xtac-umi-g1-place-washer-with-tweezers": "94baae4558d6f5ac6f623441fcbce96a7a1cf45f",
+    "xtac-umi-g1-install-compression-spring-b": "3e47a49f147b2c4b5ca329a726cbe1828d9dcde5",
+    "xtac-umi-g1-operate-tape-measure": "6370821bbde7cfdda87d87ca46f1aa44b2d5c022"
+  }
+}

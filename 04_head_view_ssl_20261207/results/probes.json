@@ -1,0 +1,2542 @@
+{
+  "protocol": {
+    "target": "observation.state 中对应手的 gripper.pos；数据集原始单位",
+    "feature": "单指触觉六通道输入，全图300个patch token平均为768维；冻结模型",
+    "context": "所有非恒定模型均加入 dataset、side、finger 的one-hot；context_only作为无图像对照",
+    "ridge_alpha_candidates": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "selection": "只在train拟合scaler和ridge，以dev跨任务平均MAE选alpha；然后train+dev重拟合一次",
+    "test_encoder_exposed": "监督标签按episode隔离，但编码器在SSL适配期间已无标签见过这些episode",
+    "strict_unseen": "通过精确重放本次5000步抽样证明未参与本次SSL适配；不是外部新任务/新传感器数据",
+    "negative_control": "teacher_shuffled_labels在dataset+side内打乱训练标签；dev/test仍用真实标签",
+    "warning": "小规模单一线性探针不能替代接触力、滑移、操作成功率等任务评估；未评价基座预训练是否见过同类数据。"
+  },
+  "models": {
+    "constant": {
+      "prediction": 0.4054737936890276,
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.3171522154936966,
+          "rmse": 0.34918508480884813,
+          "r2": -4.386660224175998e-06,
+          "macro_task_mae": 0.31225086654211115,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.2719361708788804,
+              "rmse": 0.3146918656209244,
+              "r2": -0.541397859139445,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.19211331654155103,
+              "rmse": 0.2601199036191066,
+              "r2": -0.2569899219128742,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.32155198296064935,
+              "rmse": 0.33883882603771504,
+              "r2": -0.03436749085504842,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3856411470166807,
+              "rmse": 0.4177199579306979,
+              "r2": -0.032312179557179244,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3704938892920273,
+              "rmse": 0.39649976969002093,
+              "r2": -0.008912728306693651,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.2921424460977847,
+              "rmse": 0.328632291435838,
+              "r2": -0.004555665698709133,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.29247211014853414,
+              "rmse": 0.3283339154389568,
+              "r2": -0.048814674311706385,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3129007001750472,
+              "rmse": 0.3309956375583664,
+              "r2": -0.23037332983254033,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.3461980430556011,
+              "rmse": 0.3913548235780856,
+              "r2": -0.029926563477499668,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.25099980953284456,
+              "rmse": 0.27655620779041273,
+              "r2": -0.04724063206070772,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.37427433179565645,
+              "rmse": 0.38483864481554786,
+              "r2": -0.07298139018218142,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.4174481018253421,
+              "rmse": 0.43343143986147503,
+              "r2": -0.02122604845449083,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.27946729265311887,
+              "rmse": 0.3153453572204579,
+              "r2": -0.08870248091840915,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2638727896158383,
+              "rmse": 0.2876557527903689,
+              "r2": -0.5149354143146216,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.24460247319640813,
+          "rmse": 0.31778017586915747,
+          "r2": -0.08958548308137737,
+          "macro_task_mae": 0.3008207059345133,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.21725610869282708,
+              "rmse": 0.30269335764243904,
+              "r2": -0.20333048705408086,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.4087011516094208,
+              "rmse": 0.42709302582430847,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.276504857501292,
+              "rmse": 0.33136159728515663,
+              "r2": -0.009938929019507325,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    },
+    "context_only": {
+      "feature_dim_with_context": 18,
+      "chosen_alpha": 0.1,
+      "dev_selection": [
+        {
+          "alpha": 0.1,
+          "dev_macro_task_mae": 0.26232727299415837
+        },
+        {
+          "alpha": 1.0,
+          "dev_macro_task_mae": 0.2623325449740889
+        },
+        {
+          "alpha": 10.0,
+          "dev_macro_task_mae": 0.26238632698781206
+        },
+        {
+          "alpha": 100.0,
+          "dev_macro_task_mae": 0.26293289582125795
+        },
+        {
+          "alpha": 1000.0,
+          "dev_macro_task_mae": 0.26899590936410867
+        },
+        {
+          "alpha": 10000.0,
+          "dev_macro_task_mae": 0.2890838915665507
+        }
+      ],
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.27003304179996207,
+          "rmse": 0.31743441679602014,
+          "r2": 0.17358429983027002,
+          "macro_task_mae": 0.2701264918299388,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.17506693694740533,
+              "rmse": 0.22879095262167515,
+              "r2": 0.1852555506247443,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.24403295814990997,
+              "rmse": 0.28181217793953856,
+              "r2": -0.47538084103611733,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.31997135477805777,
+              "rmse": 0.34906251082300943,
+              "r2": -0.09772850651436937,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3435605307043131,
+              "rmse": 0.3837263961942428,
+              "r2": 0.12886803467192232,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.35395327288590905,
+              "rmse": 0.39021114583273986,
+              "r2": 0.02283689063370664,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.2448300562960946,
+              "rmse": 0.28589237173190607,
+              "r2": 0.23974607237432788,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.27201345107621616,
+              "rmse": 0.3173386795042109,
+              "r2": 0.02025448500284377,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2196838480252024,
+              "rmse": 0.2909305999303809,
+              "r2": 0.049458300468357086,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.3372749294105329,
+              "rmse": 0.3537830658447996,
+              "r2": 0.15833559689815657,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.1498532204755715,
+              "rmse": 0.18107350319591406,
+              "r2": 0.5510587938045031,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.2976785299157904,
+              "rmse": 0.33926168978086924,
+              "r2": 0.16611823284671978,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3755154047227864,
+              "rmse": 0.4007762694390283,
+              "r2": 0.12685763764045943,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.22623905555709548,
+              "rmse": 0.2604021785821573,
+              "r2": 0.25762120811342293,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.22209733667425877,
+              "rmse": 0.27328523348397477,
+              "r2": -0.36735197511737283,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.2610979588194327,
+          "rmse": 0.2915242332429926,
+          "r2": 0.08302598319905141,
+          "macro_task_mae": 0.2783122246878014,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.24451462551951408,
+              "rmse": 0.27931631903376547,
+              "r2": -0.024641067613087264,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.30537495017051697,
+              "rmse": 0.31844624923404624,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.28504709837337333,
+              "rmse": 0.3085976827411527,
+              "r2": 0.12405652065766093,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "feature_dim_with_context": 786,
+      "chosen_alpha": 1000.0,
+      "dev_selection": [
+        {
+          "alpha": 0.1,
+          "dev_macro_task_mae": 0.30897735143644406
+        },
+        {
+          "alpha": 1.0,
+          "dev_macro_task_mae": 0.30397260787894737
+        },
+        {
+          "alpha": 10.0,
+          "dev_macro_task_mae": 0.2772891619192356
+        },
+        {
+          "alpha": 100.0,
+          "dev_macro_task_mae": 0.23842866152757056
+        },
+        {
+          "alpha": 1000.0,
+          "dev_macro_task_mae": 0.22751972254642414
+        },
+        {
+          "alpha": 10000.0,
+          "dev_macro_task_mae": 0.24979983460262647
+        }
+      ],
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.24635678015617904,
+          "rmse": 0.2962626649693507,
+          "r2": 0.2801460606472014,
+          "macro_task_mae": 0.23354755105207087,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.21178908701986074,
+              "rmse": 0.26390297290224046,
+              "r2": -0.08400748879916287,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.135562165081501,
+              "rmse": 0.16396116176527034,
+              "r2": 0.5005792291542718,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.29356704715506304,
+              "rmse": 0.3191499987272084,
+              "r2": 0.08234756799191345,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.33194697465348455,
+              "rmse": 0.3779927836795215,
+              "r2": 0.15470632838288279,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3244903869760622,
+              "rmse": 0.3682798528752612,
+              "r2": 0.12959045629136656,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.166056873600768,
+              "rmse": 0.21592909449910064,
+              "r2": 0.5663135388842662,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.2181775930027167,
+              "rmse": 0.2690920504470402,
+              "r2": 0.2955194623988677,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.20540799555705494,
+              "rmse": 0.24777431661353413,
+              "r2": 0.3105465601940157,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.14169484847470334,
+              "rmse": 0.20394631045076708,
+              "r2": 0.7202973484754503,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.1750353862132345,
+              "rmse": 0.20879706677163995,
+              "r2": 0.4030630697303754,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.23865190755215385,
+              "rmse": 0.31025451918372954,
+              "r2": 0.30261746206879037,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.36383354919962585,
+              "rmse": 0.3993400794191523,
+              "r2": 0.13310427237283096,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.23945175127490706,
+              "rmse": 0.2708977095014661,
+              "r2": 0.19657193930488082,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.22400014896785642,
+              "rmse": 0.2659485173118863,
+              "r2": -0.2949205924433005,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.16525819333213748,
+          "rmse": 0.2253566595603456,
+          "r2": 0.45204045133744564,
+          "macro_task_mae": 0.2129042943732606,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.15396180450916291,
+              "rmse": 0.20688039213503612,
+              "r2": 0.4378945452833062,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.31297533214092255,
+              "rmse": 0.38345481151203226,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.17177574646969637,
+              "rmse": 0.23680126456585612,
+              "r2": 0.48422677003042613,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    },
+    "pixels": {
+      "feature_dim_with_context": 90,
+      "chosen_alpha": 100.0,
+      "dev_selection": [
+        {
+          "alpha": 0.1,
+          "dev_macro_task_mae": 0.2588556193137732
+        },
+        {
+          "alpha": 1.0,
+          "dev_macro_task_mae": 0.2582107065443431
+        },
+        {
+          "alpha": 10.0,
+          "dev_macro_task_mae": 0.25656848647521674
+        },
+        {
+          "alpha": 100.0,
+          "dev_macro_task_mae": 0.25609883436046416
+        },
+        {
+          "alpha": 1000.0,
+          "dev_macro_task_mae": 0.2612337422908902
+        },
+        {
+          "alpha": 10000.0,
+          "dev_macro_task_mae": 0.28570662346308934
+        }
+      ],
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.26601621980292883,
+          "rmse": 0.31532942536487557,
+          "r2": 0.1845083207238053,
+          "macro_task_mae": 0.262567196792651,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.1824575060978532,
+              "rmse": 0.24442029784956476,
+              "r2": 0.0701385242353253,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.2005403719842434,
+              "rmse": 0.23702243771120185,
+              "r2": -0.043670835557395815,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.32152789974186036,
+              "rmse": 0.351862612367052,
+              "r2": -0.11541061022754606,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3402384530553328,
+              "rmse": 0.38616476780815834,
+              "r2": 0.1177617237015266,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.35389427865655826,
+              "rmse": 0.38913544045858833,
+              "r2": 0.028217007358791957,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.24769381490414558,
+              "rmse": 0.2885873526386633,
+              "r2": 0.22534536135541483,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.2694302114347617,
+              "rmse": 0.3123657905221856,
+              "r2": 0.050720300221154924,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.20678128472042903,
+              "rmse": 0.28066943495723706,
+              "r2": 0.11532733310612586,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.29409248421066686,
+              "rmse": 0.3229255274964508,
+              "r2": 0.2987552340004319,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.14912234566041402,
+              "rmse": 0.1819086739974107,
+              "r2": 0.5469079129755174,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.2823807300939675,
+              "rmse": 0.3284412118472537,
+              "r2": 0.21846194795882523,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.375713169474953,
+              "rmse": 0.40264164538821245,
+              "r2": 0.1187108021407074,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.23172077747142833,
+              "rmse": 0.26904673371099086,
+              "r2": 0.20751367309965574,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2203474275905007,
+              "rmse": 0.26803875928807613,
+              "r2": -0.31535563114483045,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.2539105995586424,
+          "rmse": 0.29338177436156937,
+          "r2": 0.07130315974945789,
+          "macro_task_mae": 0.272053861990571,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.24673989415168762,
+              "rmse": 0.28572470065076,
+              "r2": -0.07219730444652428,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.308073490858078,
+              "rmse": 0.3338652393875053,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.26134820096194744,
+              "rmse": 0.3022370031804935,
+              "r2": 0.15979351062331626,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    },
+    "student": {
+      "feature_dim_with_context": 786,
+      "chosen_alpha": 1000.0,
+      "dev_selection": [
+        {
+          "alpha": 0.1,
+          "dev_macro_task_mae": 0.309071409846017
+        },
+        {
+          "alpha": 1.0,
+          "dev_macro_task_mae": 0.3019522639603363
+        },
+        {
+          "alpha": 10.0,
+          "dev_macro_task_mae": 0.2692454026197865
+        },
+        {
+          "alpha": 100.0,
+          "dev_macro_task_mae": 0.23540987133879224
+        },
+        {
+          "alpha": 1000.0,
+          "dev_macro_task_mae": 0.2270089431319808
+        },
+        {
+          "alpha": 10000.0,
+          "dev_macro_task_mae": 0.2512672534559937
+        }
+      ],
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.2456573912699241,
+          "rmse": 0.29552436673639376,
+          "r2": 0.28372939892069204,
+          "macro_task_mae": 0.23316756088034601,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.21051814276725053,
+              "rmse": 0.2617501001660486,
+              "r2": -0.06639335532784196,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.13676726594567298,
+              "rmse": 0.1697133108853955,
+              "r2": 0.4649228083995329,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2926773618840213,
+              "rmse": 0.3183748395246831,
+              "r2": 0.08679978723979997,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3304877808384065,
+              "rmse": 0.37686142086432683,
+              "r2": 0.1597588197381108,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3277693765869896,
+              "rmse": 0.37036051617519583,
+              "r2": 0.11972760309976305,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.16584037624947404,
+              "rmse": 0.21555987907335777,
+              "r2": 0.5677953849005177,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.2159576697482003,
+              "rmse": 0.2692838745159815,
+              "r2": 0.2945147170754424,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2029048274531046,
+              "rmse": 0.24588596340812083,
+              "r2": 0.32101552605956973,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.1457381060248927,
+              "rmse": 0.205377126837467,
+              "r2": 0.7163589886264088,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.17046754328267916,
+              "rmse": 0.20383476770654452,
+              "r2": 0.4310996685003131,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.23997375062636792,
+              "rmse": 0.3130787078878551,
+              "r2": 0.28986339120209403,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3652242141709264,
+              "rmse": 0.3995236029267132,
+              "r2": 0.13230729600907964,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.23780885257798692,
+              "rmse": 0.26932631659531897,
+              "r2": 0.20586577549328477,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2222105841688712,
+              "rmse": 0.26109244842808216,
+              "r2": -0.24806329868456922,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.16614462954528403,
+          "rmse": 0.22294288045507152,
+          "r2": 0.4637158985067543,
+          "macro_task_mae": 0.20690057306653922,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.15526397973299028,
+              "rmse": 0.2043058427282842,
+              "r2": 0.4517978786555371,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.29161451756954193,
+              "rmse": 0.3747137754615116,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.17382322189708552,
+              "rmse": 0.23540540584737968,
+              "r2": 0.4902894458142939,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    },
+    "teacher": {
+      "feature_dim_with_context": 786,
+      "chosen_alpha": 1000.0,
+      "dev_selection": [
+        {
+          "alpha": 0.1,
+          "dev_macro_task_mae": 0.3083257789551519
+        },
+        {
+          "alpha": 1.0,
+          "dev_macro_task_mae": 0.3012294786677239
+        },
+        {
+          "alpha": 10.0,
+          "dev_macro_task_mae": 0.26875368785323767
+        },
+        {
+          "alpha": 100.0,
+          "dev_macro_task_mae": 0.23527656839780006
+        },
+        {
+          "alpha": 1000.0,
+          "dev_macro_task_mae": 0.22699935228930365
+        },
+        {
+          "alpha": 10000.0,
+          "dev_macro_task_mae": 0.2512657307641535
+        }
+      ],
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.24579210706260277,
+          "rmse": 0.2956437644631385,
+          "r2": 0.28315050684111664,
+          "macro_task_mae": 0.2332971826697949,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.2106833102181554,
+              "rmse": 0.2618908742052638,
+              "r2": -0.06754071587300015,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.13638289272785187,
+              "rmse": 0.1692056574565319,
+              "r2": 0.46811911054647914,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2928641003090888,
+              "rmse": 0.3185207529923072,
+              "r2": 0.08596254303933515,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.33059709149944994,
+              "rmse": 0.3770525941642122,
+              "r2": 0.15890613271498233,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.32789708725509364,
+              "rmse": 0.37047110386758303,
+              "r2": 0.11920183524662131,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.1659152102049278,
+              "rmse": 0.2156071758867399,
+              "r2": 0.5676057007744291,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.21613415082295737,
+              "rmse": 0.2693607324978291,
+              "r2": 0.294111945738986,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2031378374428771,
+              "rmse": 0.2461068844972968,
+              "r2": 0.31979488398990363,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.1459689736366272,
+              "rmse": 0.20568807469548958,
+              "r2": 0.715499454428723,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.17050780994551523,
+              "rmse": 0.2037200109139127,
+              "r2": 0.4317400577791036,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.24052463357727374,
+              "rmse": 0.31360504530142497,
+              "r2": 0.2874736684739011,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.36539731005073656,
+              "rmse": 0.39962326828844835,
+              "r2": 0.13187433188320186,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.2379443679490815,
+              "rmse": 0.2695070033953719,
+              "r2": 0.20479987368239339,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.22220578173749214,
+              "rmse": 0.2610790598765561,
+              "r2": -0.24793530316839707,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.16613825139674274,
+          "rmse": 0.22294739608442507,
+          "r2": 0.46369417379636635,
+          "macro_task_mae": 0.2067872651335266,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.1554166976362467,
+              "rmse": 0.20442008112483576,
+              "r2": 0.4511846486156996,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.2913738936185837,
+              "rmse": 0.37484943675102617,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.17357120414574942,
+              "rmse": 0.23523381547462366,
+              "r2": 0.4910322456470608,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    },
+    "teacher_shuffled_labels": {
+      "feature_dim_with_context": 786,
+      "chosen_alpha": 1000.0,
+      "dev_selection": [
+        {
+          "alpha": 0.1,
+          "dev_macro_task_mae": 0.3416542259343475
+        },
+        {
+          "alpha": 1.0,
+          "dev_macro_task_mae": 0.3372722831044081
+        },
+        {
+          "alpha": 10.0,
+          "dev_macro_task_mae": 0.3151505631957555
+        },
+        {
+          "alpha": 100.0,
+          "dev_macro_task_mae": 0.2840514160379907
+        },
+        {
+          "alpha": 1000.0,
+          "dev_macro_task_mae": 0.2735860226224623
+        },
+        {
+          "alpha": 10000.0,
+          "dev_macro_task_mae": 0.28700028503368025
+        }
+      ],
+      "tests": {
+        "test_encoder_exposed": {
+          "available": true,
+          "n": 630,
+          "episodes": 196,
+          "mae": 0.2778524159657998,
+          "rmse": 0.32339655601408496,
+          "r2": 0.14224883494586926,
+          "macro_task_mae": 0.2756110749684784,
+          "target_std": 0.3491843189332066,
+          "per_dataset": {
+            "xtac-umi-g1-arrange-desk-items-a": {
+              "n": 40,
+              "episodes": 14,
+              "mae": 0.1766655148938298,
+              "rmse": 0.21659886551460958,
+              "r2": 0.2697760508448662,
+              "target_std": 0.2534709201316058
+            },
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 20,
+              "episodes": 14,
+              "mae": 0.22523273378610612,
+              "rmse": 0.26153284712233005,
+              "r2": -0.2706826796869193,
+              "target_std": 0.232010524874069
+            },
+            "xtac-umi-g1-flip-bound-document": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.32884188272458104,
+              "rmse": 0.3549334271954395,
+              "r2": -0.13496463955731408,
+              "target_std": 0.333162212142795
+            },
+            "xtac-umi-g1-insert-divider": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3559852471641664,
+              "rmse": 0.4006290713082835,
+              "r2": 0.05043320236918569,
+              "target_std": 0.4111305033343517
+            },
+            "xtac-umi-g1-insert-locating-pin-a": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.36090854660142213,
+              "rmse": 0.3994382338135987,
+              "r2": -0.023922267400898534,
+              "target_std": 0.394744546524255
+            },
+            "xtac-umi-g1-install-compression-spring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.2309392463091923,
+              "rmse": 0.28179249858816785,
+              "r2": 0.26139474516686123,
+              "target_std": 0.3278862700097236
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 36,
+              "episodes": 14,
+              "mae": 0.26432690810826087,
+              "rmse": 0.3084559277319872,
+              "r2": 0.07433572065742755,
+              "target_std": 0.3206021040374136
+            },
+            "xtac-umi-g1-loosen-cable-gland": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.25066481607479674,
+              "rmse": 0.2987865887906283,
+              "r2": -0.002569685472174177,
+              "target_std": 0.29840343329628355
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 19,
+              "episodes": 14,
+              "mae": 0.32747392591677216,
+              "rmse": 0.34736308054204706,
+              "r2": 0.18860525131268113,
+              "target_std": 0.3856271132101566
+            },
+            "xtac-umi-g1-place-washer-onto-stud": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.16075926566762583,
+              "rmse": 0.19672002716930873,
+              "r2": 0.4701208722703808,
+              "target_std": 0.2702465568117739
+            },
+            "xtac-umi-g1-place-washer-with-tweezers": {
+              "n": 31,
+              "episodes": 14,
+              "mae": 0.3161236736923456,
+              "rmse": 0.3548569641327088,
+              "r2": 0.08769196080642894,
+              "target_std": 0.37152032830052134
+            },
+            "xtac-umi-g1-press-rubber-plug": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.3794608439784497,
+              "rmse": 0.40583118128327367,
+              "r2": 0.104693191770582,
+              "target_std": 0.42890337993352595
+            },
+            "xtac-umi-g1-remove-oring-a": {
+              "n": 46,
+              "episodes": 14,
+              "mae": 0.24814763357457909,
+              "rmse": 0.2880040821868331,
+              "r2": 0.09190012276147896,
+              "target_std": 0.30222600820703804
+            },
+            "xtac-umi-g1-remove-oring-b": {
+              "n": 56,
+              "episodes": 14,
+              "mae": 0.2330248110665707,
+              "rmse": 0.27344072023065125,
+              "r2": -0.3689083386920393,
+              "target_std": 0.2337093054689045
+            }
+          }
+        },
+        "strict_unseen": {
+          "available": true,
+          "n": 66,
+          "episodes": 65,
+          "mae": 0.26360832899808884,
+          "rmse": 0.3054660533514277,
+          "r2": -0.006777761366768997,
+          "macro_task_mae": 0.2873027653743823,
+          "target_std": 0.3044360979903824,
+          "per_dataset": {
+            "xtac-umi-g1-check-connector-seating": {
+              "n": 40,
+              "episodes": 40,
+              "mae": 0.24308880418539047,
+              "rmse": 0.29178314366137453,
+              "r2": -0.11814863095048533,
+              "target_std": 0.27593731294689217
+            },
+            "xtac-umi-g1-install-compression-spring-b": {
+              "n": 2,
+              "episodes": 1,
+              "mae": 0.3262304663658142,
+              "rmse": 0.354218689057997,
+              "r2": null,
+              "target_std": 0.4087011516094208
+            },
+            "xtac-umi-g1-operate-tape-measure": {
+              "n": 24,
+              "episodes": 24,
+              "mae": 0.29258902557194233,
+              "rmse": 0.3228770255552617,
+              "r2": 0.04111825607338848,
+              "target_std": 0.32972708154798414
+            }
+          }
+        }
+      }
+    }
+  },
+  "strict_unseen_episode_bootstrap_vs_base": {
+    "student": {
+      "mean_episode_mae_delta": 0.00122870160983159,
+      "percentile_95_interval": [
+        -0.003101444118298017,
+        0.0056974021230752625
+      ],
+      "episodes": 65,
+      "resamples": 2000,
+      "limitation": "非分层bootstrap，仅代表这批抽到的episode，不能外推到全部14任务。"
+    },
+    "teacher": {
+      "mean_episode_mae_delta": 0.0012259272428659293,
+      "percentile_95_interval": [
+        -0.0031243297113822057,
+        0.0054741148020212415
+      ],
+      "episodes": 65,
+      "resamples": 2000,
+      "limitation": "非分层bootstrap，仅代表这批抽到的episode，不能外推到全部14任务。"
+    }
+  },
+  "sampling_audit": {
+    "training_rng_exact_match": true,
+    "actual_used_slots": 41035,
+    "unused_slots": 965,
+    "per_dataset": {
+      "xtac-umi-g1-insert-divider": {
+        "ssl_pool_episodes": 235,
+        "ssl_seen_episodes": 235,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            152,
+            41,
+            16,
+            79,
+            97,
+            22,
+            92,
+            13,
+            127,
+            80,
+            28,
+            141,
+            31,
+            135,
+            15,
+            43,
+            200,
+            91,
+            55,
+            56,
+            39,
+            85,
+            217,
+            166,
+            159,
+            144,
+            24,
+            48,
+            4,
+            224,
+            205,
+            181,
+            118,
+            218,
+            119,
+            229,
+            70,
+            214
+          ],
+          "dev": [
+            9,
+            206,
+            204,
+            32,
+            131,
+            2,
+            158,
+            36,
+            199,
+            61,
+            171,
+            167
+          ],
+          "test_encoder_exposed": [
+            174,
+            177,
+            73,
+            148,
+            107,
+            121,
+            99,
+            58,
+            8,
+            182,
+            184,
+            124,
+            169,
+            226
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-place-washer-onto-stud": {
+        "ssl_pool_episodes": 448,
+        "ssl_seen_episodes": 448,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            198,
+            131,
+            114,
+            344,
+            331,
+            412,
+            389,
+            107,
+            342,
+            77,
+            52,
+            329,
+            14,
+            388,
+            34,
+            378,
+            188,
+            183,
+            265,
+            172,
+            83,
+            332,
+            36,
+            432,
+            134,
+            257,
+            315,
+            91,
+            270,
+            146,
+            368,
+            195,
+            285,
+            170,
+            364,
+            356,
+            13,
+            387
+          ],
+          "dev": [
+            223,
+            70,
+            33,
+            228,
+            58,
+            103,
+            110,
+            425,
+            54,
+            74,
+            305,
+            323
+          ],
+          "test_encoder_exposed": [
+            27,
+            162,
+            348,
+            105,
+            144,
+            3,
+            129,
+            447,
+            59,
+            132,
+            0,
+            168,
+            300,
+            372
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-flip-bound-document": {
+        "ssl_pool_episodes": 197,
+        "ssl_seen_episodes": 197,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            19,
+            138,
+            167,
+            3,
+            194,
+            102,
+            174,
+            178,
+            60,
+            161,
+            176,
+            35,
+            168,
+            68,
+            64,
+            162,
+            113,
+            71,
+            143,
+            157,
+            58,
+            22,
+            79,
+            121,
+            160,
+            59,
+            28,
+            171,
+            119,
+            179,
+            45,
+            80,
+            78,
+            183,
+            125,
+            130,
+            131,
+            85
+          ],
+          "dev": [
+            184,
+            37,
+            97,
+            48,
+            139,
+            96,
+            149,
+            41,
+            34,
+            30,
+            109,
+            100
+          ],
+          "test_encoder_exposed": [
+            62,
+            165,
+            50,
+            118,
+            8,
+            74,
+            61,
+            0,
+            156,
+            117,
+            152,
+            98,
+            18,
+            196
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-remove-oring-b": {
+        "ssl_pool_episodes": 178,
+        "ssl_seen_episodes": 178,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            164,
+            148,
+            140,
+            94,
+            103,
+            97,
+            12,
+            33,
+            44,
+            110,
+            19,
+            13,
+            153,
+            115,
+            163,
+            176,
+            75,
+            156,
+            59,
+            61,
+            118,
+            79,
+            21,
+            31,
+            62,
+            159,
+            101,
+            54,
+            177,
+            121,
+            83,
+            45,
+            162,
+            3,
+            60,
+            68,
+            102,
+            139
+          ],
+          "dev": [
+            63,
+            168,
+            35,
+            57,
+            50,
+            116,
+            172,
+            125,
+            36,
+            26,
+            157,
+            70
+          ],
+          "test_encoder_exposed": [
+            119,
+            73,
+            92,
+            141,
+            66,
+            18,
+            167,
+            128,
+            89,
+            25,
+            46,
+            22,
+            169,
+            136
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-loosen-cable-gland": {
+        "ssl_pool_episodes": 636,
+        "ssl_seen_episodes": 636,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            126,
+            402,
+            524,
+            414,
+            71,
+            89,
+            222,
+            50,
+            277,
+            425,
+            546,
+            486,
+            542,
+            416,
+            600,
+            286,
+            584,
+            28,
+            6,
+            579,
+            424,
+            282,
+            197,
+            254,
+            289,
+            455,
+            91,
+            491,
+            463,
+            129,
+            67,
+            213,
+            372,
+            274,
+            70,
+            233,
+            88,
+            271
+          ],
+          "dev": [
+            198,
+            163,
+            40,
+            511,
+            236,
+            308,
+            573,
+            179,
+            609,
+            123,
+            42,
+            304
+          ],
+          "test_encoder_exposed": [
+            65,
+            507,
+            343,
+            434,
+            592,
+            81,
+            547,
+            53,
+            235,
+            118,
+            625,
+            515,
+            340,
+            588
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-remove-oring-a": {
+        "ssl_pool_episodes": 896,
+        "ssl_seen_episodes": 896,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            23,
+            247,
+            322,
+            221,
+            331,
+            353,
+            388,
+            438,
+            321,
+            434,
+            313,
+            169,
+            318,
+            367,
+            202,
+            482,
+            0,
+            275,
+            69,
+            295,
+            708,
+            479,
+            38,
+            391,
+            408,
+            407,
+            63,
+            34,
+            206,
+            499,
+            721,
+            269,
+            378,
+            20,
+            108,
+            704,
+            234,
+            405
+          ],
+          "dev": [
+            231,
+            563,
+            15,
+            271,
+            95,
+            90,
+            657,
+            114,
+            252,
+            699,
+            468,
+            303
+          ],
+          "test_encoder_exposed": [
+            875,
+            745,
+            664,
+            22,
+            763,
+            830,
+            592,
+            847,
+            565,
+            109,
+            453,
+            731,
+            425,
+            595
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-insert-locating-pin-a": {
+        "ssl_pool_episodes": 604,
+        "ssl_seen_episodes": 604,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            137,
+            398,
+            382,
+            567,
+            585,
+            512,
+            139,
+            323,
+            587,
+            503,
+            473,
+            506,
+            483,
+            182,
+            110,
+            11,
+            435,
+            232,
+            34,
+            515,
+            320,
+            238,
+            464,
+            537,
+            85,
+            219,
+            300,
+            185,
+            9,
+            239,
+            133,
+            499,
+            331,
+            82,
+            79,
+            116,
+            603,
+            342
+          ],
+          "dev": [
+            31,
+            509,
+            235,
+            124,
+            530,
+            399,
+            259,
+            570,
+            184,
+            460,
+            38,
+            364
+          ],
+          "test_encoder_exposed": [
+            349,
+            366,
+            203,
+            343,
+            218,
+            372,
+            25,
+            586,
+            408,
+            572,
+            47,
+            489,
+            527,
+            175
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-install-compression-spring-a": {
+        "ssl_pool_episodes": 858,
+        "ssl_seen_episodes": 858,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            467,
+            49,
+            530,
+            528,
+            722,
+            782,
+            65,
+            118,
+            490,
+            439,
+            791,
+            498,
+            672,
+            580,
+            2,
+            417,
+            748,
+            558,
+            785,
+            171,
+            209,
+            364,
+            134,
+            751,
+            22,
+            805,
+            131,
+            318,
+            784,
+            665,
+            139,
+            401,
+            431,
+            732,
+            621,
+            623,
+            694,
+            111
+          ],
+          "dev": [
+            276,
+            661,
+            597,
+            148,
+            822,
+            494,
+            460,
+            38,
+            591,
+            121,
+            358,
+            310
+          ],
+          "test_encoder_exposed": [
+            253,
+            825,
+            344,
+            130,
+            496,
+            189,
+            287,
+            180,
+            856,
+            332,
+            220,
+            622,
+            208,
+            63
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-check-connector-seating": {
+        "ssl_pool_episodes": 2255,
+        "ssl_seen_episodes": 2215,
+        "strict_unseen_episodes": 40,
+        "split_episodes": {
+          "train": [
+            2076,
+            1963,
+            1814,
+            743,
+            467,
+            234,
+            42,
+            1988,
+            1341,
+            1005,
+            1356,
+            2153,
+            1087,
+            1875,
+            1666,
+            389,
+            277,
+            898,
+            1989,
+            1716,
+            1770,
+            363,
+            1191,
+            957,
+            1676,
+            30,
+            1947,
+            1320,
+            1426,
+            2103,
+            334,
+            379,
+            251,
+            513,
+            1379,
+            1059,
+            129,
+            593
+          ],
+          "dev": [
+            1866,
+            426,
+            1729,
+            2000,
+            1327,
+            52,
+            258,
+            195,
+            1938,
+            1611,
+            693,
+            1271
+          ],
+          "test_encoder_exposed": [
+            815,
+            470,
+            927,
+            1316,
+            830,
+            1130,
+            966,
+            765,
+            632,
+            1210,
+            2040,
+            807,
+            903,
+            1895
+          ],
+          "strict_unseen": [
+            20,
+            41,
+            107,
+            113,
+            289,
+            313,
+            326,
+            431,
+            441,
+            450,
+            482,
+            617,
+            652,
+            690,
+            719,
+            740,
+            846,
+            905,
+            981,
+            990,
+            995,
+            1147,
+            1202,
+            1223,
+            1237,
+            1522,
+            1529,
+            1553,
+            1656,
+            1756,
+            1759,
+            1774,
+            1829,
+            1834,
+            1844,
+            1858,
+            1958,
+            2093,
+            2126,
+            2184
+          ]
+        }
+      },
+      "xtac-umi-g1-press-rubber-plug": {
+        "ssl_pool_episodes": 231,
+        "ssl_seen_episodes": 231,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            27,
+            140,
+            40,
+            38,
+            11,
+            4,
+            85,
+            74,
+            63,
+            60,
+            131,
+            52,
+            75,
+            175,
+            207,
+            66,
+            23,
+            103,
+            61,
+            159,
+            33,
+            113,
+            84,
+            193,
+            69,
+            94,
+            141,
+            196,
+            153,
+            156,
+            213,
+            24,
+            101,
+            147,
+            106,
+            176,
+            55,
+            112
+          ],
+          "dev": [
+            227,
+            95,
+            200,
+            43,
+            150,
+            109,
+            163,
+            121,
+            146,
+            56,
+            215,
+            3
+          ],
+          "test_encoder_exposed": [
+            36,
+            170,
+            76,
+            49,
+            203,
+            65,
+            178,
+            152,
+            8,
+            83,
+            30,
+            135,
+            138,
+            183
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-arrange-desk-items-a": {
+        "ssl_pool_episodes": 1119,
+        "ssl_seen_episodes": 1119,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            286,
+            447,
+            770,
+            450,
+            474,
+            1057,
+            352,
+            287,
+            66,
+            572,
+            383,
+            180,
+            823,
+            58,
+            412,
+            635,
+            1027,
+            322,
+            119,
+            511,
+            235,
+            334,
+            719,
+            982,
+            1068,
+            227,
+            980,
+            762,
+            23,
+            731,
+            344,
+            910,
+            950,
+            494,
+            666,
+            295,
+            83,
+            898
+          ],
+          "dev": [
+            743,
+            20,
+            184,
+            598,
+            685,
+            454,
+            448,
+            856,
+            110,
+            27,
+            368,
+            310
+          ],
+          "test_encoder_exposed": [
+            904,
+            392,
+            698,
+            774,
+            735,
+            996,
+            320,
+            353,
+            499,
+            1030,
+            1071,
+            218,
+            505,
+            946
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-place-washer-with-tweezers": {
+        "ssl_pool_episodes": 1247,
+        "ssl_seen_episodes": 1247,
+        "strict_unseen_episodes": 0,
+        "split_episodes": {
+          "train": [
+            899,
+            187,
+            325,
+            618,
+            836,
+            1002,
+            1106,
+            661,
+            532,
+            1097,
+            579,
+            180,
+            533,
+            880,
+            917,
+            139,
+            934,
+            905,
+            982,
+            128,
+            486,
+            35,
+            159,
+            823,
+            748,
+            885,
+            1084,
+            798,
+            207,
+            1055,
+            1245,
+            49,
+            958,
+            73,
+            715,
+            911,
+            103,
+            1026
+          ],
+          "dev": [
+            250,
+            874,
+            199,
+            964,
+            218,
+            544,
+            1045,
+            42,
+            707,
+            388,
+            1211,
+            600
+          ],
+          "test_encoder_exposed": [
+            278,
+            356,
+            1011,
+            793,
+            168,
+            858,
+            856,
+            875,
+            85,
+            759,
+            1230,
+            866,
+            1203,
+            1007
+          ],
+          "strict_unseen": []
+        }
+      },
+      "xtac-umi-g1-install-compression-spring-b": {
+        "ssl_pool_episodes": 1240,
+        "ssl_seen_episodes": 1239,
+        "strict_unseen_episodes": 1,
+        "split_episodes": {
+          "train": [
+            957,
+            851,
+            299,
+            65,
+            645,
+            794,
+            842,
+            1148,
+            169,
+            473,
+            387,
+            320,
+            453,
+            613,
+            676,
+            747,
+            1194,
+            998,
+            989,
+            391,
+            37,
+            22,
+            74,
+            419,
+            28,
+            518,
+            626,
+            662,
+            1166,
+            383,
+            768,
+            1124,
+            1143,
+            1112,
+            588,
+            654,
+            719,
+            918
+          ],
+          "dev": [
+            127,
+            784,
+            211,
+            944,
+            440,
+            880,
+            338,
+            469,
+            1164,
+            493,
+            770,
+            988
+          ],
+          "test_encoder_exposed": [
+            1096,
+            327,
+            1009,
+            1223,
+            122,
+            449,
+            432,
+            430,
+            995,
+            912,
+            675,
+            6,
+            836,
+            1128
+          ],
+          "strict_unseen": [
+            1191
+          ]
+        }
+      },
+      "xtac-umi-g1-operate-tape-measure": {
+        "ssl_pool_episodes": 2014,
+        "ssl_seen_episodes": 1990,
+        "strict_unseen_episodes": 24,
+        "split_episodes": {
+          "train": [
+            37,
+            272,
+            1703,
+            1866,
+            302,
+            609,
+            213,
+            1223,
+            105,
+            738,
+            655,
+            776,
+            668,
+            1696,
+            901,
+            2012,
+            1006,
+            1314,
+            1214,
+            1555,
+            224,
+            739,
+            1556,
+            475,
+            1406,
+            108,
+            1670,
+            1847,
+            700,
+            188,
+            1828,
+            932,
+            124,
+            910,
+            1513,
+            970,
+            1232,
+            1113
+          ],
+          "dev": [
+            1908,
+            1150,
+            363,
+            1030,
+            1630,
+            350,
+            1442,
+            1515,
+            330,
+            963,
+            1957,
+            1105
+          ],
+          "test_encoder_exposed": [
+            1278,
+            968,
+            139,
+            1439,
+            1147,
+            1600,
+            1064,
+            1951,
+            1495,
+            1593,
+            1060,
+            512,
+            1384,
+            1049
+          ],
+          "strict_unseen": [
+            5,
+            46,
+            137,
+            414,
+            561,
+            591,
+            671,
+            790,
+            796,
+            876,
+            966,
+            1002,
+            1121,
+            1168,
+            1221,
+            1260,
+            1268,
+            1354,
+            1364,
+            1436,
+            1467,
+            1477,
+            1810,
+            1933
+          ]
+        }
+      }
+    },
+    "seed": 20261207,
+    "sampling": "每任务随机选64个SSL已见episode，每episode至多4个缓存slot；全部真正未见episode的全部缓存slot另作strict_unseen测试。",
+    "samples_per_split": {
+      "train": 1731,
+      "dev": 529,
+      "test_encoder_exposed": 630,
+      "strict_unseen": 66
+    },
+    "episodes_per_split": {
+      "train": 532,
+      "dev": 168,
+      "test_encoder_exposed": 196,
+      "strict_unseen": 65
+    }
+  }
+}
