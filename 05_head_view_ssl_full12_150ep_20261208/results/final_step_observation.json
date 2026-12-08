@@ -1,0 +1,11 @@
+{
+  "source": "本会话 SSH 查询中回传的 training_progress.json，按原值转录。",
+  "observed_at": "2026-12-08T23:45:31+08:00",
+  "host": "100.68.24.2",
+  "optimization_steps_complete": true,
+  "completion_marker_verified": false,
+  "final_checkpoint_save_verified": false,
+  "followup_result": "读取 COMPLETED.json、最后日志及最终验证记录的 SSH 连接超时。",
+  "gpu_memory_used_mib": 874,
+  "gpu_utilization_percent": 0
+}

@@ -1,8 +1,10 @@
 # Sparsh-Xense 实验记录
 
-最新更新：**2026-12-08**。已启动 [RTX 4090 全 12 个 block、150 epoch 的新训练](05_head_view_ssl_full12_150ep_20261208/README.md)：batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并接入独立的 ViT 在线重建探针。训练目标为 23,400 步；代码、实际配置、episode 划分和启动验证记录见新目录。
+最新更新：**2026-12-08**。[RTX 4090 全 12 个 block 的 Sparsh DINO 训练](05_head_view_ssl_full12_150ep_20261208/README.md)已运行至 **23,400 / 23,400 步、150 / 150 epoch**，最后一步时间为北京时间 **21:12:44**。batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并使用独立的 ViT 在线重建探针。进度已由 SSH 回传确认；最终检查点保存与最终验证记录的后续读取超时，尚未完成保存核验。
 
 本轮保留兼容预训练权重的 **ViT-B/16**，使用用户接受的 ViT 重建 decoder；150 epoch 针对固定 episode 划分后的缓存训练样本。与论文表中的 ViT-B/14、DPT decoder 和 8 张 A100 配置存在差异。Git 中的进度文件是提交时快照，实时状态以实验室机器日志为准。
+
+**当前主训练算法为 Sparsh DINO**：Student 匹配 EMA Teacher 的输出分布；ViT 重建 decoder 是独立训练、梯度不更新编码器的在线探针。12 月 8 日上午中断时保存到 14,135 步，下午已从该步恢复；[训练/验证曲线与恢复记录](05_head_view_ssl_full12_150ep_20261208/README.md)已补充。中断前的验证 KL 与训练 KL 差距扩大，尚需检查泛化，不能根据训练 loss 的下降或重建改善宣称下游增益。
 
 下列结果对应 [2026-12-07 已完成的 5,000 步实验与诊断](04_head_view_ssl_20261207/README.md)。
 

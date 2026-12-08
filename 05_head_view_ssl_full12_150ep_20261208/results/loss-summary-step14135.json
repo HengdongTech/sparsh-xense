@@ -1,0 +1,61 @@
+{
+  "completed_steps": 14135,
+  "target_steps": 23400,
+  "completed_epochs": 90,
+  "current_epoch": 91,
+  "first_loss_sum12": 124.80357360839844,
+  "last_loss_sum12": 33.99531173706055,
+  "last100_mean_loss_sum12": 35.40133228302002,
+  "last100_mean_ce_per_pair": 2.9501111125946045,
+  "last100_mean_teacher_entropy": 2.69356680393219,
+  "last100_mean_kl_per_pair": 0.25654430866241457,
+  "last_training": {
+    "ssl_loss_sum12": 33.99531173706055,
+    "ce_per_pair": 2.8329427242279053,
+    "teacher_entropy": 2.695798635482788,
+    "kl_per_pair": 0.1371440887451172,
+    "global_tokens": 196,
+    "local_tokens": 121,
+    "reconstruction_mse": 0.0002125740866176784,
+    "grad_norm": 16.34050941467285,
+    "lr": 4.971497040611621e-05,
+    "weight_decay": 0.27779282944293154,
+    "ema": 0.998,
+    "teacher_temp": 0.07,
+    "samples": 216,
+    "step": 14135,
+    "epoch": 91,
+    "batch_in_epoch": 95,
+    "step_seconds": 2.300057492990163,
+    "elapsed_seconds": 31237.900253966,
+    "peak_allocated_gib": 14.98123550415039
+  },
+  "first_validation": {
+    "ce_per_pair": 10.478170003209796,
+    "teacher_entropy": 9.892286130360194,
+    "kl_per_pair": 0.5858838728496006,
+    "reconstruction_mse": 0.32351321248071535,
+    "step": 0,
+    "samples": 448,
+    "reconstruction_psnr": 4.901079777764512
+  },
+  "last_validation": {
+    "ce_per_pair": 6.257226015840258,
+    "teacher_entropy": 4.291508887495313,
+    "kl_per_pair": 1.9657171283449446,
+    "reconstruction_mse": 0.00025780588930501835,
+    "step": 14040,
+    "samples": 448,
+    "reconstruction_psnr": 35.887071658675744
+  },
+  "validation_min_kl": {
+    "ce_per_pair": 9.759123086929321,
+    "teacher_entropy": 9.549649579184395,
+    "kl_per_pair": 0.20947350774492537,
+    "reconstruction_mse": 0.0006234764602725461,
+    "step": 1404,
+    "samples": 448,
+    "reconstruction_psnr": 32.051799389243754
+  },
+  "smoothing": "向后 100 步算术平均，前 99 步不绘制平滑线"
+}
