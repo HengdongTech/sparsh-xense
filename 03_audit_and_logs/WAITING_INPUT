@@ -1,7 +1,0 @@
-status=WAITING_INPUT
-paused_at_cst=2026-12-04T09:58:00+08:00
-authorized_by=user ("同意" at 2026-12-04 09:57:51 CST)
-reason=Stopped after 24 consecutive offline synthetic admission rounds (#13-#36, 0/2 READY) to stop token burn until real inputs arrive.
-unlock_A_sparsh=Provide real OXT task ZIP matching SHA + pinned codec/env (zarr/numcodecs/imagecodecs/oxt_h264_codec) + signed CPU budget.
-unlock_B_ftp1=Restore readable original FTP-1 Colab/Drive session or provide bound real val bundle (18/18) + predecessor/device/budget evidence.
-resume_hint=Remove WAITING_INPUT and re-enable Orca automation 032be3e0-ee57-41a2-8784-82ca8b464ac9 after real inputs are ready.

@@ -1,6 +1,6 @@
 # Sparsh-Xense 实验记录
 
-最新更新：**2026-12-08**。[RTX 4090 全 12 个 block 的 Sparsh DINO 训练](05_head_view_ssl_full12_150ep_20261208/README.md)已运行至 **23,400 / 23,400 步、150 / 150 epoch**，最后一步时间为北京时间 **21:12:44**。batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并使用独立的 ViT 在线重建探针。进度已由 SSH 回传确认；最终检查点保存与最终验证记录的后续读取超时，尚未完成保存核验。
+最新更新：**2026-12-11**。150 epoch 的重建记录和两份最佳 backbone 已在 `main` 的 `00e1789`。训练过程见 [RTX 4090 全 12 个 block 的 Sparsh DINO 训练](05_head_view_ssl_full12_150ep_20261208/README.md)：已运行至 **23,400 / 23,400 步、150 / 150 epoch**，最后一步时间为北京时间 **21:12:44**。batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并使用独立的 ViT 在线重建探针。进度已由 SSH 回传确认；最终检查点保存与最终验证记录的后续读取超时，尚未完成保存核验。
 
 本轮保留兼容预训练权重的 **ViT-B/16**，使用用户接受的 ViT 重建 decoder；150 epoch 针对固定 episode 划分后的缓存训练样本。与论文表中的 ViT-B/14、DPT decoder 和 8 张 A100 配置存在差异。Git 中的进度文件是提交时快照，实时状态以实验室机器日志为准。
 
@@ -14,40 +14,19 @@
 - **完整损失记录**：[5,000 步曲线](04_head_view_ssl_20261207/figures/loss-5000-steps.svg)，末 500 步均值 64.97（12 个视图配对交叉熵的和）。
 - **实测损失分解**：每视图配对 `5.444 = Teacher 熵 4.641 + KL 0.803`；未见完全塌缩，但特征有效秩下降。
 - **下游结论**：65 个未参与本次 SSL 的 episode 上，Base MAE 0.1653、Teacher 0.1661，差异置信区间包含零；**尚未证明适配增益**。详见[诊断报告](04_head_view_ssl_20261207/DIAGNOSTICS.md)。
-- 代码与小型实验记录纳入 Git；模型权重、数据集和缓存按 `.gitignore` 保留在实验室机器。新归档包含历史运行路径与环境说明，并非 clone 后无需配置即可运行。
+- 代码与小型实验记录纳入 Git。5,000 步那次的模型权重、数据集和缓存按 `.gitignore` 留在实验室机器。150 epoch 的两份最佳 backbone 另按下面的 Git LFS 例外入库。新归档包含历史运行路径与环境说明，并非 clone 后无需配置即可运行。
 
-以下保留 2026-12-04 历史快照说明；其中“未执行”等状态均指当时的 OXT/A800 工作，不代表此次 Head-view 实验。
+## 150 epoch 权重与重建记录
 
----
+2026-12-11 推到 `main`，提交 `00e1789`。这次一起上去的是 [GENERATION.md](xtac-umi-g1-head-view-150ep/GENERATION.md)、对比图，以及两个 backbone：
 
-# Sparsh 当前进度汇总包（2026-12-04 10:53 CST）
+- `xtac-umi-g1-head-view-150ep/best_teacher_backbone.safetensors`
+- `xtac-umi-g1-head-view-150ep/best_student_backbone.safetensors`
 
-本目录为 Sparsh-XTac-v2 截至 **2026-12-04 10:53 CST** 的完整本地快照副本（所有源路径均原样保留未改动）。
+两个权重各 330MB，走 Git LFS，没有直接进 git 对象。仓库里原来的 `*.safetensors` 忽略规则还在，只把这两个文件放了出来。
 
-## 目录结构
+GitHub 提示这个仓库已经迁到 `git@github.com:HengdongTech/sparsh-xense.git`。那次推送仍然写进了 `main`，当时本地和远程一致。
 
-1. **`01_checkpoints_and_colab_v2/`**（Colab T4 400 步适配原件 + 3 份编码器权重，均 329 MB / 174 张量）
-   - `sparsh_dino_xtac_student_adapted.safetensors`（400 步适配学生编码器）
-   - `sparsh_dino_xtac_teacher_adapted.safetensors`（400 步适配教师编码器）
-   - `base/dino_vitbase.safetensors`（官方 DINO ViT-Base 预训练基座）
-   - `RESULT_SPARSH_V2.json`、`phase_a1_frozen_ablation.json`、`data_audit.json`、`split_manifest.json`、`run_sparsh_xtac_v2.py`、`SHA256SUMS`
-2. **`02_analysis_and_a800_admission/`**（对照分析、真实 OXT 前向与 A800 准入套件）
-   - `A3-MATCHED-COMPARISON-20261203.md`：同预处理/同分母下冻结 vs 学生 vs 教师 32 行开发对照
-   - `real-input-20261204/`（10:44 最新）：固定 OXT ZIP 3/3 与原学生真实 train 前向 3/3 实测收据（`REPORT.md`、`forward.json` 等）
-   - `A800-ADMISSION.md`、`check_a800_inputs.py`、`read_oxt_train_batch.py`、`admit_one_update.py`、`oxt-train-admission-candidates.json`、`upstream-fee6a05-source.tar.gz`
-3. **`03_audit_and_logs/`**（独立审查与流水记录）
-   - `DOUBLECHECK-20261203.md`、`SCHEDULED-LOG.md`、`WAITING_INPUT`
+2026-12-04 的 Colab / OXT / A800 档案已经清掉。当时在 T4 上跑了 400 步，只更新末 4 个 block；6 个开发 episode 上夹爪开度 MAE 从 0.14788 到 0.14769，预测夹爪变化时仍不如纯状态基线。A800 没有启动。结论记在 [record20261205.md](record20261205.md)。12 月 8 日的 150 epoch 是从官方基座重新开始，不是从那次的 student/teacher 续训。
 
-## 当前进度摘要（实证边界）
-
-- **已完成**：Colab 400/400 步 SSL 适配与严格重载；A3 同口径对照（19 train / 6 dev episode；`global` P1 夹爪 MAE `0.14788 → 0.14769`，`P2 Δ夹爪` 触觉+状态 `0.01491` 劣于纯状态基线 `0.01419`，未证实稳定适配增益）；10:44 本地固定 OXT ZIP 3/3 解码与学生编码器真实 train 批前向 3/3 通过（更新数为 0）。
-- **未执行**：真实单步更新/保存/新进程重载（0/1）、A800 多卡长训、正式留出（6 sealed episode 未参与拟合）及真机验证。
-- **许可提醒**：Sparsh 预训练权重为 `CC BY-NC 4.0`（非商用），`Vertax/TacVerse_OXT` 为 `CC BY-SA 4.0`。
-
-## 完整性复验命令
-
-```sh
-cd /Users/ztc/Downloads/Sparsh-当前进度-20261204
-shasum -a 256 -c SHA256SUMS
-(cd 01_checkpoints_and_colab_v2 && shasum -a 256 -c SHA256SUMS)
-```
+`01_checkpoints_and_colab_v2/` 现在只留 `base/dino_vitbase.safetensors`。`05_head_view_ssl_full12_150ep_20261208/scripts/train_sparsh_150.py` 用它做初始化。Sparsh 预训练权重为 CC BY-NC 4.0。
