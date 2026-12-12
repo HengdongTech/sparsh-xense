@@ -1,6 +1,6 @@
 # TacVerse 全量预处理与 150 epoch 训练日志
 
-写于 2026-12-12 20:25（北京时间）。解码还在进行，训练还没开始。下面的进度以 `build.log` 最后一行 20:24:10 为准。
+更新于 2026-12-12 20:52（北京时间）。缓存已写完，训练从 20:49:45 开始，正在第 1 个 epoch。
 
 输出目录：`/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/ssl-run-20261212-tacverse-2ep`
 
@@ -26,13 +26,11 @@
 | `taccap-g1/taccap-g1-assemble-burger` | 2 | 2624 |
 | `taccap-g1/taccap-g1-remove-battery-cover` | 4 | 1320 |
 
-索引先写成 `pair_index.jsonl`（slot、dataset、episode、side、finger、frame），再分配 `ssl_pairs_u8.npy`，形状 `(501944, 6, 320, 240)`。`cache_complete.json` 要等 501944 对全部写完才出现。写到一半的 npy 不能当训练集用。
-
-20:24:10 的进度：视频 1150 / 2524，样本 289125 / 501944，约 147 对/秒。剩下约 21.3 万对，大约还要 **24 分钟**，缓存完成大约在 **20:48**。
+索引先写成 `pair_index.jsonl`（slot、dataset、episode、side、finger、frame），再分配 `ssl_pairs_u8.npy`，形状 `(501944, 6, 320, 240)`。`cache_complete.json` 在 20:49:11 写出，501944 对全部写完。
 
 ## 划分
 
-训练开始时按 `pair_index.jsonl` 写 `split_manifest.json`。同一个 episode 的四指进同一个集合。种子是 `sha256(任务名)[:8] + 20261208`。episode 不少于 3 个的任务：10% 测试，接下来 10% 验证，其余训练。少于 3 个 episode 的 4 个任务全部进训练：
+20:49:38 已按 `pair_index.jsonl` 写出 `split_manifest.json`。同一个 episode 的四指进同一个集合。种子是 `sha256(任务名)[:8] + 20261208`。episode 不少于 3 个的任务：10% 测试，接下来 10% 验证，其余训练。少于 3 个 episode 的 4 个任务全部进训练：
 
 - `taccap-g1/taccap-g1-assemble-burger`（2）
 - `taccap-g1/taccap-g1-insert-shoelace-into-eyelets`（2）
@@ -47,16 +45,21 @@
 
 ## 训练
 
-还没开始。缓存完成后启动：
+20:49:11 缓存写完。构建进程日志先打了 `start 2-epoch training`，启动命令行也还是 `--epochs 2`，因为这个进程是改脚本之前拉起来的。训练脚本读了 `target_epochs.txt`（内容 `150`）再写配置。`config.json` 里 `epochs` 是 150，`total_steps` 是 279000。
 
-```bash
-.venv/bin/python -u train_sparsh_150.py train \
-  --out ssl-run-20261212-tacverse-2ep \
-  --cache ssl-run-20261212-tacverse-2ep \
-  --batch 216 --epochs 150
-```
+| 项 | 值 |
+|---|---|
+| 启动 | 2026-12-12 20:49:45 +0800 |
+| 训练 PID | 4146024 |
+| 构建 PID | 3761989（等训练子进程） |
+| 记录时刻 | 20:52:11，step 29 / 279000，epoch 1 / 150 |
+| 第 29 步 | 3.91 秒，CE 10.8727，KL 0.3173，重建 MSE 0.266978，学习率 1.005e-5 |
+| 已跑步平均 | 5.03 秒/步（含起步） |
+| 显存峰值 | 14.98 GiB |
+| step 0 验证 | 448 样本，重建 MSE 0.3233632573059627，PSNR 4.9031 dB。权重尚未更新 |
+| 第 1 步检查 | 12 个 block 都已更新。Teacher 不需要梯度。探针梯度没有回到编码器 |
 
-正在跑的构建进程是改脚本之前启动的，它内存里的启动参数仍可能是 `--epochs 2`，日志里也可能先打出旧的 “2-epoch” 字样。训练脚本在写 `config.json` 之前读 `target_epochs.txt`。这个文件现在的内容是 `150`，所以真正写入的 epoch 数是 150。
+日志在 `build.log`。逐步指标在 `training.jsonl` 和 `training_progress.json`。配置在 `config.json`，划分在 `split_manifest.json`。
 
 batch 216，无梯度累积。每个 epoch **1860** 步，150 epoch 共 **279000** 步。每个 epoch 无放回打乱训练集，随机种子 `20261208 + epoch`。
 
@@ -79,7 +82,7 @@ batch 216，无梯度累积。每个 epoch **1860** 步，150 epoch 共 **279000
 
 step 0 先做一次验证，权重还没更新。之后每个 epoch 结束验证一次。重建 MSE 变好就覆盖 `best_teacher_backbone.safetensors` 和 `best_student_backbone.safetensors`。每 250 步或 epoch 结束写 `training_state_latest.pt`。
 
-12 月 8 日那次稳定后大约 2 秒一步。279000 步按这个速度大约 **155 小时（6.5 天）**。若一步停在开头看到的 4 秒，大约 **310 小时（13 天）**。验证和检查点写入还要再加时间。从约 20:48 开训算，2 秒一步的话大约在 **12 月 19 日** 跑完。
+12 月 8 日那次稳定后大约 2 秒一步。279000 步按这个速度大约 **155 小时（6.5 天）**，从 20:49 起算大约在 **12 月 19 日** 跑完。眼下平均还是 5 秒，第 29 步已经降到 3.91 秒。若一直停在 4 秒，大约 **13 天**。每个 epoch 的验证和每 250 步写一次 `training_state_latest.pt` 会再加时间。第一步检查点要到 step 250。
 
 查看：
 
