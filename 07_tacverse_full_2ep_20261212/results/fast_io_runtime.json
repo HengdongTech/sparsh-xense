@@ -1,0 +1,9 @@
+{
+  "script": "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/train_sparsh_150_fast.py",
+  "script_sha256": "2b19da725edfc6a13472ec2190fe9016a6de6446d2043134a38f9838ad2c05cf",
+  "data_cache_file": "/media/holdon/8493548EDD180707/sparsh-cache/ssl-run-20261212-tacverse-2ep/ssl_pairs_u8.npy",
+  "prefetch_buffers": 3,
+  "resumed_at_step": 51180,
+  "pid": 4064518,
+  "started_at": "2026-12-15T21:39:48+0800"
+}
