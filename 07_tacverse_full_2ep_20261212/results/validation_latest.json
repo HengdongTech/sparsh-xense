@@ -1,9 +1,9 @@
 {
-  "ce_per_pair": 4.338672599622181,
-  "teacher_entropy": 2.2297839522361755,
-  "kl_per_pair": 2.108888647386006,
-  "reconstruction_mse": 0.00010053092949289879,
-  "step": 70680,
+  "ce_per_pair": 6.478492426020758,
+  "teacher_entropy": 4.580630574907575,
+  "kl_per_pair": 1.897861851113183,
+  "reconstruction_mse": 7.640664658278442e-05,
+  "step": 275280,
   "samples": 448,
-  "reconstruction_psnr": 39.977003020091686
+  "reconstruction_psnr": 41.16868860682527
 }
