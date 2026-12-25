@@ -1,6 +1,18 @@
 # Sparsh-Xense 实验记录
 
-最新更新：**2026-12-11**。150 epoch 的重建记录和两份最佳 backbone 已在 `main` 的 `00e1789`。训练过程见 [RTX 4090 全 12 个 block 的 Sparsh DINO 训练](05_head_view_ssl_full12_150ep_20261208/README.md)：已运行至 **23,400 / 23,400 步、150 / 150 epoch**，最后一步时间为北京时间 **21:12:44**。batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并使用独立的 ViT 在线重建探针。进度已由 SSH 回传确认；最终检查点保存与最终验证记录的后续读取超时，尚未完成保存核验。
+最新更新：**2026-12-25**。**TacVerse 全量 168 任务（501,944 对）的 150 epoch Sparsh DINO 训练已于 2026-12-24 23:16 圆满完成**（`279,000 / 279,000` 步，`150 / 150` epoch，`0` 个 NaN/Inf，正常退出码 `0`）。完整超参数、多轮无损续训记录、全量损失审计与最终指标见 [07_tacverse_full_2ep_20261212/README.md](07_tacverse_full_2ep_20261212/README.md) 与 [LOG.md](07_tacverse_full_2ep_20261212/LOG.md)：
+
+- **最终训练指标（Epoch 150 均值）**：`train CE = 1.9382`（`sum12 = 23.26`），`train H = 1.7312`，`train KL = 0.2070`，`recon_mse = 0.0000786`，`grad_norm` 中位数 `3.1`，`lr = 1.00e-6`，`wd = 0.4000`。
+- **最终 / 最佳验证（Epoch 150 / step 279,000，448 样本）**：重建 MSE **`0.00007633`**（PSNR **`41.17 dB`**，较 12-08 14 任务实验最优 `35.89 dB` 提升 `+5.28 dB`），`val CE = 6.4776`，`val H = 4.6187`，`val KL = 1.8589`（详见 [COMPLETED.json](07_tacverse_full_2ep_20261212/results/COMPLETED.json)、[epoch_metrics.csv](07_tacverse_full_2ep_20261212/results/epoch_metrics.csv) 与 [validation.jsonl](07_tacverse_full_2ep_20261212/results/validation.jsonl)）。
+- **下游提示**：虽然训练 KL 降至 `0.207`、重建 PSNR 达 `41.17 dB`，但验证集仍存在 train–val 熵差（`train H = 1.73` vs `val H = 4.62`），最终下游泛化增益仍需对本机已落盘的 `best_{teacher,student}_backbone.safetensors` 做下游任务评测验证。
+
+![TacVerse 150-epoch final training and validation curves](07_tacverse_full_2ep_20261212/figures/loss_and_metrics_ep150.png)
+
+---
+
+### 历史实验：2026-12-08 14 任务 150 epoch（`05_head_view_ssl_full12_150ep_20261208`）
+
+150 epoch 的重建记录和两份最佳 backbone 已在 `main` 的 `00e1789`。训练过程见 [RTX 4090 全 12 个 block 的 Sparsh DINO 训练](05_head_view_ssl_full12_150ep_20261208/README.md)：已运行至 **23,400 / 23,400 步、150 / 150 epoch**，最后一步时间为北京时间 **21:12:44**。batch 216、30 epoch warmup、AdamW、EMA 0.998、权重衰减 0.04→0.4，并使用独立的 ViT 在线重建探针。进度已由 SSH 回传确认；最终检查点保存与最终验证记录的后续读取超时，尚未完成保存核验。
 
 本轮保留兼容预训练权重的 **ViT-B/16**，使用用户接受的 ViT 重建 decoder；150 epoch 针对固定 episode 划分后的缓存训练样本。与论文表中的 ViT-B/14、DPT decoder 和 8 张 A100 配置存在差异。Git 中的进度文件是提交时快照，实时状态以实验室机器日志为准。
 

@@ -1,11 +1,17 @@
 {
-  "snapshot_timestamp": "2026-12-24T22:12:24+0800",
-  "current_step": 277004,
+  "status": "COMPLETED",
+  "completed_at": "2026-12-24T23:16:38+0800",
+  "completed_record": {
+    "step": 279000,
+    "epochs": 150,
+    "best_val_mse": 7.633313927206993e-05
+  },
+  "current_step": 279000,
   "target_steps": 279000,
-  "current_epoch": 149,
+  "current_epoch": 150,
   "target_epochs": 150,
-  "progress_percent": 99.28,
-  "total_training_rows_audited": 277005,
+  "progress_percent": 100.0,
+  "total_training_rows_audited": 279000,
   "nan_or_inf_count": 0,
   "val_step0": {
     "ce_per_pair": 10.475711686270577,
@@ -17,22 +23,22 @@
     "reconstruction_psnr": 4.903093290672654
   },
   "best_validation": {
-    "ce_per_pair": 6.451198313917432,
-    "teacher_entropy": 4.562049565570695,
-    "kl_per_pair": 1.8891487483467375,
-    "reconstruction_mse": 7.640306447293759e-05,
-    "step": 273420,
+    "ce_per_pair": 6.477605104446411,
+    "teacher_entropy": 4.6186850049666,
+    "kl_per_pair": 1.8589200994798116,
+    "reconstruction_mse": 7.633313927206993e-05,
+    "step": 279000,
     "samples": 448,
-    "reconstruction_psnr": 41.16889221830122
+    "reconstruction_psnr": 41.17286876482521
   },
   "latest_validation": {
-    "ce_per_pair": 6.478492426020758,
-    "teacher_entropy": 4.580630574907575,
-    "kl_per_pair": 1.897861851113183,
-    "reconstruction_mse": 7.640664658278442e-05,
-    "step": 275280,
+    "ce_per_pair": 6.477605104446411,
+    "teacher_entropy": 4.6186850049666,
+    "kl_per_pair": 1.8589200994798116,
+    "reconstruction_mse": 7.633313927206993e-05,
+    "step": 279000,
     "samples": 448,
-    "reconstruction_psnr": 41.16868860682527
+    "reconstruction_psnr": 41.17286876482521
   },
   "epochs": [
     {
@@ -3293,25 +3299,47 @@
     },
     {
       "epoch": 149,
-      "steps_in_epoch": 1725,
+      "steps_in_epoch": 1860,
       "step_min": 275281,
-      "step_max": 277005,
-      "train_sum12_mean": 23.5633,
-      "train_ce_mean": 1.96361,
-      "train_h_mean": 1.73082,
-      "train_kl_mean": 0.23279,
-      "train_recon_mse_mean": 7.866e-05,
-      "grad_norm_median": 8.02,
+      "step_max": 277140,
+      "train_sum12_mean": 23.5309,
+      "train_ce_mean": 1.96091,
+      "train_h_mean": 1.73113,
+      "train_kl_mean": 0.22977,
+      "train_recon_mse_mean": 7.864e-05,
+      "grad_norm_median": 6.74,
       "grad_norm_max": 199.98,
-      "lr_end": 1.0195140639007433e-06,
-      "wd_end": 0.399955,
+      "lr_end": 1.016962565695207e-06,
+      "wd_end": 0.399961,
       "teacher_temp_end": 0.07,
-      "step_seconds_mean": 1.865,
-      "val_ce": null,
-      "val_h": null,
-      "val_kl": null,
-      "val_recon_mse": null,
-      "val_recon_psnr": null
+      "step_seconds_mean": 1.868,
+      "val_ce": 6.49072,
+      "val_h": 4.60092,
+      "val_kl": 1.88979,
+      "val_recon_mse": 7.634e-05,
+      "val_recon_psnr": 41.173
+    },
+    {
+      "epoch": 150,
+      "steps_in_epoch": 1860,
+      "step_min": 277141,
+      "step_max": 279000,
+      "train_sum12_mean": 23.2585,
+      "train_ce_mean": 1.93821,
+      "train_h_mean": 1.7312,
+      "train_kl_mean": 0.20701,
+      "train_recon_mse_mean": 7.862e-05,
+      "grad_norm_median": 3.08,
+      "grad_norm_max": 192.11,
+      "lr_end": 1e-06,
+      "wd_end": 0.4,
+      "teacher_temp_end": 0.07,
+      "step_seconds_mean": 1.882,
+      "val_ce": 6.47761,
+      "val_h": 4.61869,
+      "val_kl": 1.85892,
+      "val_recon_mse": 7.633e-05,
+      "val_recon_psnr": 41.173
     }
   ]
 }
