@@ -1,5 +1,13 @@
 # Sparsh-Xense 实验记录
 
+## 2027-01-01 · 触觉标记点位移与重建对照
+
+[中文实验报告](08_tacverse_marker_study_20270101/README.md)覆盖 192 条独立测试序列。对原模型与卷积细化共同匹配的 1,346 个运动点，平均位移误差从 0.328 降至 0.300 像素。[卷尺样本的逐帧对照](08_tacverse_marker_study_20270101/motion03.png)记录了细化后误差上升的案例。
+
+[完整实验包 ZIP](08_tacverse_marker_study_20270101/TacVerse_marker_study.zip) · [评估指标 CSV](08_tacverse_marker_study_20270101/summary.csv) · [逐序列结果 CSV](08_tacverse_marker_study_20270101/sequences.csv) · [CNN 细化权重](08_tacverse_marker_study_20270101/cnn_best.pt)
+
+## 第 150 轮模型与训练记录
+
 **2027-01-01**　[TacVerse 触觉重建评估与下一步实验计划](07_tacverse_full_2ep_20261212/reconstruction/README.md)汇总了第 50–150 轮的验证指标和 8 组重建图，分析了标记点重影，并将黑点位移评估列为下一步首要实验。
 
 训练记录：**2026-12-25**。**TacVerse 全量 168 任务（501,944 对）的 150 epoch Sparsh DINO 训练已于 2026-12-24 23:16 圆满完成**（`279,000 / 279,000` 步，`150 / 150` epoch，`0` 个 NaN/Inf，正常退出码 `0`）。完整超参数、多轮无损续训记录、全量损失审计与最终指标见 [07_tacverse_full_2ep_20261212/README.md](07_tacverse_full_2ep_20261212/README.md) 与 [LOG.md](07_tacverse_full_2ep_20261212/LOG.md)：
