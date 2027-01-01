@@ -1,0 +1,33 @@
+{
+  "overlap": {
+    "train-val": 0,
+    "test-train": 0,
+    "test-val": 0,
+    "diag-train": 0,
+    "diag-val": 0,
+    "diag-test": 0,
+    "diag-fresh": 0,
+    "diag-holdout": 0,
+    "fresh-train": 0,
+    "fresh-val": 0,
+    "fresh-test": 0,
+    "fresh-holdout": 0,
+    "holdout-train": 0,
+    "holdout-val": 0,
+    "holdout-test": 0
+  },
+  "eligible": {
+    "taccap-g1": 5193,
+    "xtac-umi-g1": 1732
+  },
+  "holdout_tasks": 74,
+  "samples": {
+    "train": 2048,
+    "val": 448,
+    "test": 192,
+    "diag": 8,
+    "fresh": 192,
+    "holdout": 384
+  },
+  "split_sha256": "fa073c1972bd285cef2c555d4f20c6b22fae8dabeddf1de93a754973dfe215ce"
+}

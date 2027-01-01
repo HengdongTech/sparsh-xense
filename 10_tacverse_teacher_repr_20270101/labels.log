@@ -1,0 +1,26 @@
+[22:31:02] Installed read-only xformers stub (XFORMERS_DISABLED=1).
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/attention.py:33: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/attention.py:37: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/decoder_block.py:34: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/decoder_block.py:39: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+已锁定 384 条新测试序列
+已核对原始输入 96
+已核对原始输入 192
+已核对原始输入 288
+已核对原始输入 384
+train 228758 227815 25404
+val 50910 50855 2822
+holdout 42285 42179 3169
+参考完成

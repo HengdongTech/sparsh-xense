@@ -1,5 +1,19 @@
 # Sparsh-Xense 实验记录
 
+## 2027-01-01 · Teacher 表征、滑移识别与接触力估计
+
+在 TacVerse 上，第 150 轮 Teacher 的黑点位移平均误差从训练前的 1.423 降至 1.205 像素。在 GelSight Mini 半球压头的 305 条留出轨迹上，训练前的 Sparsh 在滑移识别和接触力估计两项任务上表现更好。
+
+| GelSight Mini 测试指标 | 训练前 Sparsh | 第 150 轮 Teacher |
+|---|---:|---:|
+| 滑移识别 F1，线性分类器 ↑ | 0.971 | 0.782 |
+| 三维力向量平均误差，MLP ↓ | 0.070 N | 0.106 N |
+
+滑移标签通过摩擦锥方法推导，三轴力由 ATI Nano17 实测。TacVerse 的 SDK 力值来自图像推算，不能据此判断 Xense 夹爪的实际牛顿精度。
+
+- [Teacher 表征评估](10_tacverse_teacher_repr_20270101/README.md) · [位移指标](10_tacverse_teacher_repr_20270101/all_local.csv) · [表征复核包](10_tacverse_teacher_repr_20270101/TacVerse_teacher_repr.zip)
+- [滑移与接触力专项报告](11_tacverse_slip_force_20270101/README.md) · [主测试指标](11_tacverse_slip_force_20270101/metrics.csv) · [六批轮换对照图](11_tacverse_slip_force_20270101/rotation.png) · [专项复核包](11_tacverse_slip_force_20270101/TacVerse_slip_force.zip)
+
 ## 2027-01-01 · TacVerse 触觉重建与黑点跟踪复测 v2
 
 [中文复测报告](09_tacverse_eval_v2_20270101/README.md)说明 RGB PSNR、共同匹配点 EPE 和接触区域 MAE 的计算方法。新增 192 条留出序列中，54 条含运动点。逐帧复查时，在固定的 1,576 个运动点上，CNN 将平均端点误差从 0.435 降至 0.384 像素。参考位置由自动跟踪得到，仍需人工核验。

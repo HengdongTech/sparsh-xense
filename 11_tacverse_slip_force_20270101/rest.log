@@ -1,0 +1,33 @@
+分片 29 大小 1655411931
+已核验 flat/batch_1/dataset_gelsight_03.pkl 3388510 6.7
+已核验 flat/batch_1/dataset_gelsight_01.pkl 65359656 36.4
+已核验 flat/batch_2/dataset_gelsight_02.pkl 59568644 44.5
+已核验 sharp/batch_1/dataset_gelsight_01.pkl 67481873 45.2
+已核验 sharp/batch_1/dataset_gelsight_02.pkl 67666942 45.1
+已核验 flat/batch_1/dataset_gelsight_02.pkl 65430986 56.7
+已核验 sharp/batch_1/dataset_gelsight_03.pkl 45661543 28.4
+已核验 sharp/batch_2/dataset_gelsight_02.pkl 60085490 25.2
+已核验 sphere/batch_1/dataset_gelsight_01.pkl 67259002 35.2
+已核验 sharp/batch_2/dataset_gelsight_03.pkl 23605346 40.9
+已核验 sphere/batch_1/dataset_gelsight_03.pkl 30772422 38.1
+已核验 sphere/batch_1/dataset_gelsight_02.pkl 67199959 65.1
+已核验 sphere/batch_2/dataset_gelsight_03.pkl 48676882 26.7
+已核验 sphere/batch_2/dataset_gelsight_01.pkl 67289840 51.3
+已核验 sphere/batch_3/dataset_gelsight_02.pkl 67099255 10.7
+已核验 sphere/batch_2/dataset_gelsight_02.pkl 67279771 55.3
+已核验 sphere/batch_3/dataset_gelsight_03.pkl 38499554 9.1
+已核验 sphere/batch_4/dataset_gelsight_03.pkl 51068051 8.5
+已核验 sphere/batch_5/dataset_gelsight_01.pkl 67289675 11.5
+已核验 sphere/batch_3/dataset_gelsight_01.pkl 67206279 53.9
+已核验 sphere/batch_4/dataset_gelsight_01.pkl 67275522 45.5
+已核验 sphere/batch_4/dataset_gelsight_02.pkl 67286182 47.0
+已核验 sphere/batch_6/dataset_gelsight_01.pkl 67317034 9.9
+curl: (28) Operation timed out after 209683 milliseconds with 10817867 out of 65351568 bytes received
+已核验 sphere/batch_5/dataset_gelsight_02.pkl 67354622 42.5
+已核验 sphere/batch_5/dataset_gelsight_03.pkl 53789972 35.5
+已核验 sphere/batch_6/dataset_gelsight_03.pkl 42132217 21.0
+已核验 sphere/batch_6/dataset_gelsight_02.pkl 67374330 42.3
+已核验 flat/batch_2/dataset_gelsight_01.pkl 65351568 240.4
+curl: (28) Operation timed out after 209397 milliseconds with 5211705 out of 59640804 bytes received
+已核验 sharp/batch_2/dataset_gelsight_01.pkl 59640804 218.5
+下载完成

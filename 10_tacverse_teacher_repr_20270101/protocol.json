@@ -1,0 +1,31 @@
+{
+  "seed": 20270103,
+  "groups": "原训练与验证组，另从原测试划分抽取每个数据族192条未用序列，每条一对帧",
+  "methods": [
+    "teacher",
+    "random_1",
+    "random_2",
+    "random_3",
+    "coordinates",
+    "raw_patches",
+    "raw_centered",
+    "zero"
+  ],
+  "primary": "冻结特征标准化线性岭回归预测二维位移，对全部有效运动点逐点平均EPE，按采集序列重抽5000次",
+  "weights": "运动点权重5，其余1，正则系数仅按验证运动EPE加0.25倍静止EPE选择",
+  "secondary": "用同宽度的非线性位移头对照，并用全局特征分类运动点占比是否至少5%",
+  "motion_threshold": 0.5,
+  "large_threshold": 2,
+  "regularization": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "teacher": "第150轮，冻结，6通道差分图，输入间隔3帧",
+  "markers_sha256": "2ed7548b32e9469b3fbf247787bbe652c754db8587cb85d8cac7fd817c7b0cff",
+  "manifest_sha256": "aa9332304ba9f679b621c8cf9468e517d1a440f50606026a679fb2239ae4ba39"
+}

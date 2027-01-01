@@ -1,0 +1,6 @@
+teacher {'auc': 0.9726, 'balanced': 0.8893, 'f1': 0.8306, 'normal': 0.1945, 'vector': 0.3043}
+initial {'auc': 0.9894, 'balanced': 0.9534, 'f1': 0.9209, 'normal': 0.1198, 'vector': 0.2013}
+teacher3 {'auc': 0.927, 'balanced': 0.8291, 'f1': 0.7271, 'normal': 0.1214, 'vector': 0.2299}
+random {'auc': 0.8899, 'balanced': 0.7218, 'f1': 0.6016, 'normal': 0.3359, 'vector': 0.5342}
+energy {'auc': 0.9923, 'balanced': 0.9801, 'f1': 0.9676, 'normal': 0.2976, 'vector': 0.3729}
+grid {'auc': 0.8354, 'balanced': 0.7205, 'f1': 0.619, 'normal': 0.2396, 'vector': 0.4631}

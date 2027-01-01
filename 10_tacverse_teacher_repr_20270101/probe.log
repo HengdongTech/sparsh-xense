@@ -1,0 +1,50 @@
+[22:31:52] Installed read-only xformers stub (XFORMERS_DISABLED=1).
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/attention.py:33: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/attention.py:37: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/decoder_block.py:34: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/decoder_block.py:39: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+3.6 已提取 teacher torch.Size([227815, 1540]) torch.Size([50855, 1540]) torch.Size([42285, 1540])
+5.2 teacher 线性验证 {'criterion': 1.1379064558599399, 'moving_epe': 1.0418962036450372, 'still_epe': 0.38404100885961073, 'alpha': 0.1}
+6.6 teacher 非线性验证 {'criterion': 0.6569767333567142, 'moving_epe': 0.6305804252624512, 'still_epe': 0.10558523237705231, 'epoch': 21}
+9.3 已提取 random_1 torch.Size([227815, 1540]) torch.Size([50855, 1540]) torch.Size([42285, 1540])
+10.5 random_1 线性验证 {'criterion': 1.0824006625540172, 'moving_epe': 1.02223471560356, 'still_epe': 0.2406637878018286, 'alpha': 0.01}
+12.1 random_1 非线性验证 {'criterion': 0.6019112206995487, 'moving_epe': 0.5747012495994568, 'still_epe': 0.10883988440036774, 'epoch': 24}
+14.7 已提取 random_2 torch.Size([227815, 1540]) torch.Size([50855, 1540]) torch.Size([42285, 1540])
+15.9 random_2 线性验证 {'criterion': 1.0693019641583894, 'moving_epe': 1.0022685479810214, 'still_epe': 0.26813366470947175, 'alpha': 0.001}
+17.4 random_2 非线性验证 {'criterion': 0.5788784343749285, 'moving_epe': 0.5511226058006287, 'still_epe': 0.11102331429719925, 'epoch': 24}
+20.0 已提取 random_3 torch.Size([227815, 1540]) torch.Size([50855, 1540]) torch.Size([42285, 1540])
+21.2 random_3 线性验证 {'criterion': 1.0816539365294844, 'moving_epe': 1.0149685777339528, 'still_epe': 0.26674143518212606, 'alpha': 0.001}
+22.5 random_3 非线性验证 {'criterion': 0.5802905987948179, 'moving_epe': 0.5524942874908447, 'still_epe': 0.11118524521589279, 'epoch': 24}
+23.1 已提取 coordinates torch.Size([227815, 4]) torch.Size([50855, 4]) torch.Size([42285, 4])
+23.1 coordinates 线性验证 {'criterion': 1.253223376872099, 'moving_epe': 1.2041441270500401, 'still_epe': 0.19631699928823595, 'alpha': 0.0001}
+24.6 coordinates 非线性验证 {'criterion': 1.2668133415281773, 'moving_epe': 1.2370187044143677, 'still_epe': 0.11917854845523834, 'epoch': 18}
+25.3 已提取 raw_patches torch.Size([227815, 3076]) torch.Size([50855, 3076]) torch.Size([42285, 3076])
+29.5 raw_patches 线性验证 {'criterion': 1.089184213966664, 'moving_epe': 1.0349667637450584, 'still_epe': 0.21686980088642305, 'alpha': 1}
+30.9 raw_patches 非线性验证 {'criterion': 0.4688484389334917, 'moving_epe': 0.44156327843666077, 'still_epe': 0.10914064198732376, 'epoch': 24}
+31.7 已提取 raw_centered torch.Size([227815, 1540]) torch.Size([50855, 1540]) torch.Size([42285, 1540])
+32.8 raw_centered 线性验证 {'criterion': 0.6230268846478714, 'moving_epe': 0.5585151723885656, 'still_epe': 0.25804684903722286, 'alpha': 1}
+34.1 raw_centered 非线性验证 {'criterion': 0.26068291813135147, 'moving_epe': 0.243577241897583, 'still_epe': 0.06842270493507385, 'epoch': 22}
+34.3 局部训练与全局特征提取完成
+{'train': {'n': 2048, 'positive': 748, 'negative': 1300}, 'val': {'n': 448, 'positive': 89, 'negative': 359}, 'holdout': {'n': 384, 'positive': 79, 'negative': 305}}
+random_1_avg {'auc': 0.8466486822992322, 'balanced_accuracy': 0.7603029674206268, 'sensitivity': 0.7468354430379747, 'specificity': 0.7737704918032787, 'tp': 59, 'tn': 236, 'fp': 69, 'fn': 20, 'auc_ci95': [0.7887061631043785, 0.8991502386387217]}
+random_1_reg {'auc': 0.9206059348412534, 'balanced_accuracy': 0.8182195476239884, 'sensitivity': 0.8987341772151899, 'specificity': 0.7377049180327869, 'tp': 71, 'tn': 225, 'fp': 80, 'fn': 8, 'auc_ci95': [0.881759701182818, 0.9547219340112056]}
+random_2_avg {'auc': 0.8886075949367088, 'balanced_accuracy': 0.8195891263747666, 'sensitivity': 0.8227848101265823, 'specificity': 0.8163934426229508, 'tp': 65, 'tn': 249, 'fp': 56, 'fn': 14, 'auc_ci95': [0.8297136335339281, 0.9394075534343225]}
+random_2_reg {'auc': 0.910977381199419, 'balanced_accuracy': 0.8078854534135713, 'sensitivity': 0.8354430379746836, 'specificity': 0.780327868852459, 'tp': 66, 'tn': 238, 'fp': 67, 'fn': 13, 'auc_ci95': [0.8710105831085287, 0.9446378916787715]}
+random_3_avg {'auc': 0.8893546378916788, 'balanced_accuracy': 0.8563394895206474, 'sensitivity': 0.7848101265822784, 'specificity': 0.9278688524590164, 'tp': 62, 'tn': 283, 'fp': 22, 'fn': 17, 'auc_ci95': [0.8287611537663415, 0.9398640796845819]}
+random_3_reg {'auc': 0.897406100850799, 'balanced_accuracy': 0.8090267690392198, 'sensitivity': 0.7721518987341772, 'specificity': 0.8459016393442623, 'tp': 61, 'tn': 258, 'fp': 47, 'fn': 18, 'auc_ci95': [0.8562346959950198, 0.9329736459846442]}
+raw_patches_avg {'auc': 0.7402780659887943, 'balanced_accuracy': 0.7600332019091098, 'sensitivity': 0.6708860759493671, 'specificity': 0.8491803278688524, 'tp': 53, 'tn': 259, 'fp': 46, 'fn': 26, 'auc_ci95': [0.6560271840630837, 0.8204700145258351]}
+raw_patches_grid {'auc': 0.6932973645984644, 'balanced_accuracy': 0.6672753683336792, 'sensitivity': 0.6329113924050633, 'specificity': 0.7016393442622951, 'tp': 50, 'tn': 214, 'fp': 91, 'fn': 29, 'auc_ci95': [0.6131033409421042, 0.7715739780037352]}
+teacher_avg {'auc': 0.9906204606764889, 'balanced_accuracy': 0.9512761983814069, 'sensitivity': 0.9746835443037974, 'specificity': 0.9278688524590164, 'tp': 77, 'tn': 283, 'fp': 22, 'fn': 2, 'auc_ci95': [0.9781687072006641, 0.9989209379539323]}
+teacher_reg {'auc': 0.9288234073459224, 'balanced_accuracy': 0.8572940444075534, 'sensitivity': 0.8227848101265823, 'specificity': 0.8918032786885246, 'tp': 65, 'tn': 272, 'fp': 33, 'fn': 14, 'auc_ci95': [0.888649097323096, 0.9619464619215604]}

@@ -1,0 +1,19 @@
+0.7 各划分之间的相同源图像数 [0, 0, 0]
+0.7 样本核验 {'train': {'samples': 30798, 'traces': 454, 'positive': 8359}, 'val': {'samples': 11255, 'traces': 152, 'positive': 2802}, 'test': {'samples': 22067, 'traces': 305, 'positive': 5758}}
+1.4 linear_teacher 验证 AUC 和力向量误差 0.9832 0.1704
+3.4 mlp_teacher 验证 AUC 和力向量误差 0.9879 0.0896
+3.9 linear_initial 验证 AUC 和力向量误差 0.9902 0.1258
+5.0 mlp_initial 验证 AUC 和力向量误差 0.9926 0.0652
+5.5 linear_teacher3 验证 AUC 和力向量误差 0.989 0.1068
+6.7 mlp_teacher3 验证 AUC 和力向量误差 0.9881 0.0866
+7.2 linear_random 验证 AUC 和力向量误差 0.8977 0.2385
+8.2 mlp_random 验证 AUC 和力向量误差 0.9068 0.1707
+8.7 linear_teacher_reg 验证 AUC 和力向量误差 0.9688 0.1845
+9.7 mlp_teacher_reg 验证 AUC 和力向量误差 0.975 0.1212
+10.2 linear_initial_reg 验证 AUC 和力向量误差 0.9889 0.1357
+11.5 mlp_initial_reg 验证 AUC 和力向量误差 0.9912 0.0736
+11.8 linear_grid 验证 AUC 和力向量误差 0.8695 0.2498
+12.9 mlp_grid 验证 AUC 和力向量误差 0.9488 0.1248
+12.9 linear_energy 验证 AUC 和力向量误差 0.991 0.1706
+13.9 mlp_energy 验证 AUC 和力向量误差 0.9955 0.1224
+14.1 读出训练完成

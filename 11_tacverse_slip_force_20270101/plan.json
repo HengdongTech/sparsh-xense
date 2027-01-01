@@ -1,0 +1,24 @@
+{
+  "source": "facebook/gelsight-force-estimation",
+  "sensor": "GelSight Mini",
+  "shape": "sphere",
+  "train": [
+    1,
+    2,
+    3
+  ],
+  "val": [
+    4
+  ],
+  "test": [
+    5,
+    6
+  ],
+  "lag": 5,
+  "seed": 20270104,
+  "label": "当前帧 slip_label 与三轴 forces，按相同数组位置对齐，不使用未来帧，剔除轨迹前五帧",
+  "primary": "Teacher 最后一层图块均值，冻结编码器，线性岭回归读出。滑移阈值按验证集平衡准确率选，力按验证集三维向量 MAE 选。",
+  "secondary": "初始 Sparsh、随机 ViT、第 3 层、register、原始网格和差分幅值。另报非线性探针。",
+  "source_hash": "59d7db8e105801677a0ce28fa6f4c1c92d7daafca4ac7be6a30bf91bdfa23220",
+  "extract_hash": "6bc30703089fe42f352120e36e1ba9776c31bb0502e091b87b53f256b7187dce"
+}
