@@ -1,6 +1,8 @@
 # Sparsh-Xense 实验记录
 
-最新更新：**2026-12-25**。**TacVerse 全量 168 任务（501,944 对）的 150 epoch Sparsh DINO 训练已于 2026-12-24 23:16 圆满完成**（`279,000 / 279,000` 步，`150 / 150` epoch，`0` 个 NaN/Inf，正常退出码 `0`）。完整超参数、多轮无损续训记录、全量损失审计与最终指标见 [07_tacverse_full_2ep_20261212/README.md](07_tacverse_full_2ep_20261212/README.md) 与 [LOG.md](07_tacverse_full_2ep_20261212/LOG.md)：
+**2027-01-01**　[TacVerse 触觉重建评估与下一步实验计划](07_tacverse_full_2ep_20261212/reconstruction/README.md)汇总了第 50–150 轮的验证指标和 8 组重建图，分析了标记点重影，并将黑点位移评估列为下一步首要实验。
+
+训练记录：**2026-12-25**。**TacVerse 全量 168 任务（501,944 对）的 150 epoch Sparsh DINO 训练已于 2026-12-24 23:16 圆满完成**（`279,000 / 279,000` 步，`150 / 150` epoch，`0` 个 NaN/Inf，正常退出码 `0`）。完整超参数、多轮无损续训记录、全量损失审计与最终指标见 [07_tacverse_full_2ep_20261212/README.md](07_tacverse_full_2ep_20261212/README.md) 与 [LOG.md](07_tacverse_full_2ep_20261212/LOG.md)：
 
 - **最终训练指标（Epoch 150 均值）**：`train CE = 1.9382`（`sum12 = 23.26`），`train H = 1.7312`，`train KL = 0.2070`，`recon_mse = 0.0000786`，`grad_norm` 中位数 `3.1`，`lr = 1.00e-6`，`wd = 0.4000`。
 - **最终 / 最佳验证（Epoch 150 / step 279,000，448 样本）**：重建 MSE **`0.00007633`**（PSNR **`41.17 dB`**，较 12-08 14 任务实验最优 `35.89 dB` 提升 `+5.28 dB`），`val CE = 6.4776`，`val H = 4.6187`，`val KL = 1.8589`（详见 [COMPLETED.json](07_tacverse_full_2ep_20261212/results/COMPLETED.json)、[epoch_metrics.csv](07_tacverse_full_2ep_20261212/results/epoch_metrics.csv) 与 [validation.jsonl](07_tacverse_full_2ep_20261212/results/validation.jsonl)）。

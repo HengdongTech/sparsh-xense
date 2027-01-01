@@ -1,5 +1,7 @@
 # TacVerse 全量 150 epoch
 
+**2027-01-01**　[TacVerse 触觉重建评估与下一步实验计划](reconstruction/README.md)汇总了第 50–150 轮的验证指标和 8 组重建图，分析了标记点重影，并将黑点位移评估列为下一步首要实验。
+
 预处理、完整超参数、训练/验证损失审计、NVMe 加速与暂停/续训记录见 [LOG.md](LOG.md)；最终结果与配置快照归档在 [results/](results/)（[COMPLETED.json](results/COMPLETED.json)、[config.json](results/config.json)、[fast_io_runtime.json](results/fast_io_runtime.json)、[validation.jsonl](results/validation.jsonl)、[best_validation.json](results/best_validation.json)、[training_progress.json](results/training_progress.json)、[epoch_metrics.json](results/epoch_metrics.json)、[epoch_metrics.csv](results/epoch_metrics.csv)），全量训练曲线与最终重建图见 [figures/](figures/)（[loss_and_metrics_ep150.png](figures/loss_and_metrics_ep150.png)、[reconstruction_final_ep150.png](figures/reconstruction_final_ep150.png)）。
 
 数据为 `/home/holdon/Projects/TacVerse-full` 全部 168 个任务（501,944 对），输出目录 `/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/ssl-run-20261212-tacverse-2ep`，目标 150 epoch / 279,000 步。

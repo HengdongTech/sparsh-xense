@@ -1,0 +1,200 @@
+{
+  "checkpoint_sha256": "cdc68686a6adea8f20663d1da5f786cd0757fc71e9ce7ab54a8a7ac34588ec3a",
+  "step": 279000,
+  "split": "test",
+  "six_channel_mse": 0.0004547372227534652,
+  "samples": [
+    {
+      "slot": 452273,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 715,
+      "side": "left",
+      "finger": 1,
+      "frame": 639,
+      "video": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set/videos/observation.images.left_tactile_right/chunk-000/file-007.mp4",
+      "times": {
+        "background": 2709.333333333333,
+        "previous": 2730.533333333333,
+        "current": 2730.633333333333
+      },
+      "current": {
+        "rgb_psnr_db": 31.81934764291998,
+        "rgb_mae": 2.7278211805555554,
+        "delta_mse": 0.0005617939953633373
+      },
+      "previous": {
+        "rgb_psnr_db": 33.123512405285474,
+        "rgb_mae": 2.5290104166666665,
+        "delta_mse": 0.00045267386744957
+      }
+    },
+    {
+      "slot": 465061,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-a",
+      "episode": 426,
+      "side": "right",
+      "finger": 1,
+      "frame": 1579,
+      "video": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-a/videos/observation.images.right_tactile_right/chunk-000/file-001.mp4",
+      "times": {
+        "background": 5956.099999999999,
+        "previous": 6008.633333333333,
+        "current": 6008.733333333333
+      },
+      "current": {
+        "rgb_psnr_db": 35.21214150803647,
+        "rgb_mae": 2.274392361111111,
+        "delta_mse": 0.00028231216156302506
+      },
+      "previous": {
+        "rgb_psnr_db": 35.219069887697955,
+        "rgb_mae": 2.276449652777778,
+        "delta_mse": 0.0002830194534749468
+      }
+    },
+    {
+      "slot": 483660,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1823,
+      "side": "left",
+      "finger": 1,
+      "frame": 1407,
+      "video": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure/videos/observation.images.left_tactile_right/chunk-000/file-034.mp4",
+      "times": {
+        "background": 647.0666666666665,
+        "previous": 693.8666666666664,
+        "current": 693.9666666666665
+      },
+      "current": {
+        "rgb_psnr_db": 28.70418794519285,
+        "rgb_mae": 4.978094618055556,
+        "delta_mse": 0.0011364434133395228
+      },
+      "previous": {
+        "rgb_psnr_db": 28.86563367307908,
+        "rgb_mae": 4.923650173611111,
+        "delta_mse": 0.0010976476391833202
+      }
+    },
+    {
+      "slot": 501605,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-wire-harness",
+      "episode": 343,
+      "side": "right",
+      "finger": 1,
+      "frame": 695,
+      "video": "xtac-umi-g1/xtac-umi-g1-remove-wire-harness/videos/observation.images.right_tactile_right/chunk-000/file-002.mp4",
+      "times": {
+        "background": 1853.6666666666667,
+        "previous": 1876.7333333333333,
+        "current": 1876.8333333333335
+      },
+      "current": {
+        "rgb_psnr_db": 35.3674822929485,
+        "rgb_mae": 2.221449652777778,
+        "delta_mse": 0.00030461045066747705
+      },
+      "previous": {
+        "rgb_psnr_db": 35.364292045111384,
+        "rgb_mae": 2.2208550347222222,
+        "delta_mse": 0.00030539173835378384
+      }
+    },
+    {
+      "slot": 36566,
+      "dataset": "taccap-g1/taccap-g1-arrange-pens-sticky-notes",
+      "episode": 48,
+      "side": "left",
+      "finger": 1,
+      "frame": 4919,
+      "video": "taccap-g1/taccap-g1-arrange-pens-sticky-notes/videos/observation.images.left_tactile_right/chunk-000/file-000.mp4",
+      "times": {
+        "background": 8944.866666666667,
+        "previous": 9108.733333333334,
+        "current": 9108.833333333334
+      },
+      "current": {
+        "rgb_psnr_db": 35.74826852858983,
+        "rgb_mae": 1.9379340277777777,
+        "delta_mse": 0.0002466734946210823
+      },
+      "previous": {
+        "rgb_psnr_db": 35.70875832430312,
+        "rgb_mae": 1.9427300347222223,
+        "delta_mse": 0.00024976089902749386
+      }
+    },
+    {
+      "slot": 225602,
+      "dataset": "taccap-g1/taccap-g1-pepper",
+      "episode": 3,
+      "side": "right",
+      "finger": 0,
+      "frame": 555,
+      "video": "taccap-g1/taccap-g1-pepper/videos/observation.images.right_tactile_left/chunk-000/file-000.mp4",
+      "times": {
+        "background": 121.66666666666667,
+        "previous": 140.06666666666666,
+        "current": 140.16666666666669
+      },
+      "current": {
+        "rgb_psnr_db": 35.25549313725359,
+        "rgb_mae": 2.1319921875,
+        "delta_mse": 0.00030105542862990213
+      },
+      "previous": {
+        "rgb_psnr_db": 35.25262113572556,
+        "rgb_mae": 2.1328993055555556,
+        "delta_mse": 0.0003017773425157111
+      }
+    },
+    {
+      "slot": 332292,
+      "dataset": "taccap-g1/taccap-g1-restock-snack-and-drink-counter",
+      "episode": 32,
+      "side": "right",
+      "finger": 1,
+      "frame": 1743,
+      "video": "taccap-g1/taccap-g1-restock-snack-and-drink-counter/videos/observation.images.right_tactile_right/chunk-000/file-000.mp4",
+      "times": {
+        "background": 3721.833333333334,
+        "previous": 3779.833333333334,
+        "current": 3779.933333333334
+      },
+      "current": {
+        "rgb_psnr_db": 34.961893655123504,
+        "rgb_mae": 2.2687109375,
+        "delta_mse": 0.000320485573301035
+      },
+      "previous": {
+        "rgb_psnr_db": 34.92100893003042,
+        "rgb_mae": 2.2790755208333335,
+        "delta_mse": 0.00032339181336693947
+      }
+    },
+    {
+      "slot": 444904,
+      "dataset": "taccap-g1/taccap-g1-wipe-phone-move-case-edge",
+      "episode": 306,
+      "side": "left",
+      "finger": 1,
+      "frame": 2139,
+      "video": "taccap-g1/taccap-g1-wipe-phone-move-case-edge/videos/observation.images.left_tactile_right/chunk-000/file-001.mp4",
+      "times": {
+        "background": 10525.933333333332,
+        "previous": 10597.133333333333,
+        "current": 10597.233333333332
+      },
+      "current": {
+        "rgb_psnr_db": 32.44197783680618,
+        "rgb_mae": 2.973971354166667,
+        "delta_mse": 0.0005517054581923293
+      },
+      "previous": {
+        "rgb_psnr_db": 32.40550403174626,
+        "rgb_mae": 2.982769097222222,
+        "delta_mse": 0.0005570515269634139
+      }
+    }
+  ]
+}
