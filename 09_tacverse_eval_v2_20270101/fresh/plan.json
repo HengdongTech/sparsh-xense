@@ -1,0 +1,19 @@
+{
+  "seed": 20270102,
+  "primary": "lowfloat - base",
+  "secondary": "cnn - base",
+  "sampling": "原 test 中排除原 manifest 全部数据集与序列号组合，frame ≥ 7。每数据族均匀无放回抽 96 条序列，序列内均匀抽一对。",
+  "protocol": "原锚点及 3 帧输入间隔，冻结三组权重，参考邻域残差 ≤ 6 像素。",
+  "analysis": "主要指标为两两共同匹配的运动点 EPE 差，负值有利于对照组。运动 > 0.5 像素，另列 > 2 像素及三方共同点。按序列有放回重抽 5000 次，取点加权差值百分位 95% 区间，排除无共同点的抽样。胜负按序列均值。",
+  "sha256": {
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_study_20270101/manifest.json": "aa9332304ba9f679b621c8cf9468e517d1a440f50606026a679fb2239ae4ba39",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_study_20270101/lowfloat_best.pt": "ffd0c092e9c0c28e2f267a9d8645c2c7605fac282a33bd76fd0330568ce6befb",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_study_20270101/cnn_best.pt": "077d8ce3ab99baca30a20310bea7bdea065dbabdb928916b57c94979eea41d46",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/ssl-run-20261212-tacverse-2ep/split_manifest.json": "fa073c1972bd285cef2c555d4f20c6b22fae8dabeddf1de93a754973dfe215ce",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/selection.json": "048d8add0402ed492a385e9039757ab0ebc2b932aa76532a9d2158208239851e",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/markers.py": "2ed7548b32e9469b3fbf247787bbe652c754db8587cb85d8cac7fd817c7b0cff",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/metrics.py": "b2436c5d8dc41b266de6abd7f3f213135dcc66b7a4e2443cfe97b0b2f73f21ef",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/compare.py": "60beaadfdef63c6f2fb7566bb968eaff9400bd22c9290499c8e679db74de12d8",
+    "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/fresh.py": "d01e24c90274c27f0bb50bb93a78e0f6bc332eb725de6c01e26d2a82f2e1c3a5"
+  }
+}

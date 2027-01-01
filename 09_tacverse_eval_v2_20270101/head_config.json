@@ -1,0 +1,37 @@
+{
+  "seed": 20270101,
+  "epochs": 24,
+  "batch": 2048,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "motion_threshold_px": 0.5,
+  "motion_weight": 5.0,
+  "beta_px": 0.25,
+  "static_weight": 0.25,
+  "teacher": "第 150 轮冻结，输入原始 6 通道差分缓存",
+  "features": "所在块与双线性插值的特征、全图与块内坐标，16 像素块",
+  "train_reference": "背景→t-3→t 短轨迹伪标签，保留末帧匹配且邻域残差 ≤ 6 px 的点",
+  "val_reference": "原稀疏时间锚点及末 7 帧，保留末帧匹配且邻域残差 ≤ 6 px 的点",
+  "selection": "验证集运动点平均 EPE + 0.25 × 静止点平均 EPE（按点汇总）",
+  "columns": [
+    "bg_x",
+    "bg_y",
+    "pred_x",
+    "pred_y"
+  ],
+  "train": {
+    "frames": 2048,
+    "points": 228758,
+    "valid": 227815,
+    "moving": 25404
+  },
+  "val": {
+    "frames": 448,
+    "points": 50910,
+    "valid": 50855,
+    "moving": 2822
+  },
+  "manifest_sha256": "aa9332304ba9f679b621c8cf9468e517d1a440f50606026a679fb2239ae4ba39",
+  "markers_sha256": "2ed7548b32e9469b3fbf247787bbe652c754db8587cb85d8cac7fd817c7b0cff",
+  "network": "Sequential(\n  (0): Linear(in_features=1540, out_features=192, bias=True)\n  (1): GELU(approximate='none')\n  (2): Linear(in_features=192, out_features=96, bias=True)\n  (3): GELU(approximate='none')\n  (4): Linear(in_features=96, out_features=2, bias=True)\n)"
+}

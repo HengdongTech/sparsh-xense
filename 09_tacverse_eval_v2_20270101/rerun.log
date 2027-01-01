@@ -1,0 +1,65 @@
+0.0 开始复测
+[22:11:22] Installed read-only xformers stub (XFORMERS_DISABLED=1).
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/attention.py:33: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/attention.py:37: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/decoder_block.py:34: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/sparsh-fee6a05/tactile_ssl/model/layers/decoder_block.py:39: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+1.16 clip 选定轮次 {'kind': 'clip', 'epoch': 12, 'loss': 0.000351087364833802, 'val_mse': 0.0001668673357926309}
+1.18 float 选定轮次 {'kind': 'float', 'epoch': 12, 'loss': 0.00037885759957134724, 'val_mse': 0.00016923352086450905}
+1.2 rgb 选定轮次 {'kind': 'rgb', 'epoch': 12, 'loss': 0.004659860394895077, 'val_mse': 0.004049073904752731}
+1.22 cond 选定轮次 {'kind': 'cond', 'epoch': 12, 'loss': 0.0009045435581356287, 'val_mse': 0.000872825738042593}
+3.3 val 已推理 4 / 448
+5.4 val 已推理 44 / 448
+7.5 val 已推理 84 / 448
+9.5 val 已推理 124 / 448
+11.7 val 已推理 164 / 448
+13.9 val 已推理 204 / 448
+16.0 val 已推理 244 / 448
+18.1 val 已推理 284 / 448
+20.3 val 已推理 324 / 448
+22.4 val 已推理 364 / 448
+24.5 val 已推理 404 / 448
+26.8 val 已推理 444 / 448
+27.4 val base 2818 2822 0.3056333075201767 0.02947649740606823 40.95433500244141
+27.4 val clip 2819 2822 1.1723037950973738 0.06479354420686811 37.80679813830719
+27.4 val float 2819 2822 1.1784091027945558 0.07852683654638973 37.753108357503514
+27.4 val rgb 94 2822 1.5287857251991437 1.4388489208633093 23.923073107540045
+27.4 val cond 2741 2822 0.5271252734113341 1.0445456023410828 30.571873480928172
+27.4 val lowclip 2817 2822 0.30173399714622157 0.025547803871474893 40.946229812049275
+27.4 val lowfloat 2818 2822 0.3009749507105413 0.025547301811893252 40.943291350361875
+27.4 val cnn 2817 2822 0.28043247237659946 0.013763542342554906 41.47168026120169
+27.7 test 已推理 4 / 192
+29.8 test 已推理 44 / 192
+32.0 test 已推理 84 / 192
+34.2 test 已推理 124 / 192
+36.4 test 已推理 164 / 192
+38.2 test base 1348 1352 0.4075771501882663 0.10729113215468582 40.36939653792406
+38.2 test clip 1347 1352 1.7970453150525436 0.2607683352735739 36.55572395161652
+38.2 test float 1347 1352 1.7969414883195753 0.24682158990359987 36.50297187073374
+38.2 test rgb 95 1352 1.4900968550479488 3.278688524590164 23.263204571835896
+38.2 test cond 1315 1352 0.5506973773801659 0.8477385744731234 30.405141882484227
+38.2 test lowclip 1349 1352 0.4272102653653763 0.1166044776119403 40.366266224560185
+38.2 test lowfloat 1348 1352 0.35048889445726544 0.0933009889904833 40.38251676386019
+38.2 test cnn 1347 1352 0.3213983332624501 0.08399048107881107 40.928856910678455
+38.4 diag 已推理 4 / 8
+38.9 diag base 628 628 0.5485061291273993 3.6286019210245466 32.96014099680805
+38.9 diag clip 627 628 2.793780196026937 5.858170606372045 26.28311735140816
+38.9 diag float 627 628 2.797289620243595 6.147540983606557 26.230502524124706
+38.9 diag rgb 62 628 1.0348683067458884 7.142857142857143 23.419500067319248
+38.9 diag cond 621 628 0.658116114389979 3.552206673842842 29.18874237126098
+38.9 diag lowclip 628 628 0.5514375111369034 3.9319872476089266 32.94212445238194
+38.9 diag lowfloat 628 628 0.5144123241624167 3.723404255319149 33.007994523593865
+38.9 diag cnn 627 628 0.4833180662421765 3.111587982832618 34.148497934788715
+38.9 全部完成

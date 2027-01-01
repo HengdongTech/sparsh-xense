@@ -1,0 +1,22 @@
+test_candidate_order_does_not_define_identity (test_eval.AssignmentTests.test_candidate_order_does_not_define_identity) ... ok
+test_case71_gate_is_centered_on_prediction (test_eval.AssignmentTests.test_case71_gate_is_centered_on_prediction) ... ok
+test_integer_gate_preserves_fractional_distance (test_eval.AssignmentTests.test_integer_gate_preserves_fractional_distance) ... ok
+test_no_candidates (test_eval.AssignmentTests.test_no_candidates) ... ok
+test_one_candidate_cannot_serve_two_ids (test_eval.AssignmentTests.test_one_candidate_cannot_serve_two_ids) ... ok
+test_strict_radius (test_eval.AssignmentTests.test_strict_radius) ... ok
+test_missed_points_are_not_zero (test_eval.EmptyGroupTests.test_missed_points_are_not_zero) ... ok
+test_no_scores_when_missing_roi_or_match (test_eval.EmptyGroupTests.test_no_scores_when_missing_roi_or_match) ... ok
+test_reject_unsigned_and_float (test_eval.EmptyGroupTests.test_reject_unsigned_and_float) ... ok
+test_aggregate_pools_matched_points (test_eval.ScoringTests.test_aggregate_pools_matched_points) ... ok
+test_exact_saturation_limits (test_eval.ScoringTests.test_exact_saturation_limits) ... ok
+test_no_matched_motion_is_undefined (test_eval.ScoringTests.test_no_matched_motion_is_undefined) ... ok
+test_reference_visibility_motion_and_extras_use_distinct_denominators (test_eval.ScoringTests.test_reference_visibility_motion_and_extras_use_distinct_denominators) ... ok
+test_safe_ratio (test_eval.ScoringTests.test_safe_ratio) ... ok
+test_stationary_reference_has_no_motion_denominator (test_eval.ScoringTests.test_stationary_reference_has_no_motion_denominator) ... ok
+test_swapping_ids_increases_epe_despite_same_candidate_set (test_eval.ScoringTests.test_swapping_ids_increases_epe_despite_same_candidate_set) ... ok
+test_translation_and_missing_frame (test_eval.TrackingTests.test_translation_and_missing_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.019s
+
+OK

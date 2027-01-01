@@ -1,0 +1,1924 @@
+{
+  "test": [
+    {
+      "slot": 140997,
+      "dataset": "taccap-g1/taccap-g1-insert-divider",
+      "episode": 217,
+      "side": "right",
+      "finger": 1,
+      "frame": 1743,
+      "id": 0,
+      "tag": "test"
+    },
+    {
+      "slot": 39952,
+      "dataset": "taccap-g1/taccap-g1-arrange-skincare-products",
+      "episode": 651,
+      "side": "right",
+      "finger": 1,
+      "frame": 427,
+      "id": 1,
+      "tag": "test"
+    },
+    {
+      "slot": 93898,
+      "dataset": "taccap-g1/taccap-g1-compare-elastomer-hardness",
+      "episode": 689,
+      "side": "left",
+      "finger": 0,
+      "frame": 759,
+      "id": 2,
+      "tag": "test"
+    },
+    {
+      "slot": 44607,
+      "dataset": "taccap-g1/taccap-g1-arrange-tabletop-items",
+      "episode": 2485,
+      "side": "right",
+      "finger": 1,
+      "frame": 843,
+      "id": 3,
+      "tag": "test"
+    },
+    {
+      "slot": 441214,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 2154,
+      "side": "right",
+      "finger": 0,
+      "frame": 655,
+      "id": 4,
+      "tag": "test"
+    },
+    {
+      "slot": 197906,
+      "dataset": "taccap-g1/taccap-g1-open-resealable-bag",
+      "episode": 75,
+      "side": "left",
+      "finger": 1,
+      "frame": 1219,
+      "id": 5,
+      "tag": "test"
+    },
+    {
+      "slot": 339309,
+      "dataset": "taccap-g1/taccap-g1-rotate-seasoning-bottle-to-target",
+      "episode": 568,
+      "side": "left",
+      "finger": 0,
+      "frame": 183,
+      "id": 6,
+      "tag": "test"
+    },
+    {
+      "slot": 439148,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 193,
+      "side": "left",
+      "finger": 1,
+      "frame": 311,
+      "id": 7,
+      "tag": "test"
+    },
+    {
+      "slot": 293292,
+      "dataset": "taccap-g1/taccap-g1-press-remote-buttons",
+      "episode": 1395,
+      "side": "left",
+      "finger": 0,
+      "frame": 1051,
+      "id": 8,
+      "tag": "test"
+    },
+    {
+      "slot": 148101,
+      "dataset": "taccap-g1/taccap-g1-insert-jst-connector",
+      "episode": 1816,
+      "side": "right",
+      "finger": 1,
+      "frame": 679,
+      "id": 9,
+      "tag": "test"
+    },
+    {
+      "slot": 170790,
+      "dataset": "taccap-g1/taccap-g1-loosen-cable-gland",
+      "episode": 114,
+      "side": "left",
+      "finger": 0,
+      "frame": 1435,
+      "id": 10,
+      "tag": "test"
+    },
+    {
+      "slot": 39445,
+      "dataset": "taccap-g1/taccap-g1-arrange-skincare-products",
+      "episode": 304,
+      "side": "right",
+      "finger": 1,
+      "frame": 2911,
+      "id": 11,
+      "tag": "test"
+    },
+    {
+      "slot": 271399,
+      "dataset": "taccap-g1/taccap-g1-place-washer-with-tweezers",
+      "episode": 1092,
+      "side": "left",
+      "finger": 1,
+      "frame": 195,
+      "id": 12,
+      "tag": "test"
+    },
+    {
+      "slot": 281039,
+      "dataset": "taccap-g1/taccap-g1-plug-the-charger-into-the-power-strip",
+      "episode": 865,
+      "side": "left",
+      "finger": 0,
+      "frame": 491,
+      "id": 13,
+      "tag": "test"
+    },
+    {
+      "slot": 147243,
+      "dataset": "taccap-g1/taccap-g1-insert-jst-connector",
+      "episode": 761,
+      "side": "right",
+      "finger": 1,
+      "frame": 555,
+      "id": 14,
+      "tag": "test"
+    },
+    {
+      "slot": 279071,
+      "dataset": "taccap-g1/taccap-g1-plug-the-charger-into-the-power-strip",
+      "episode": 160,
+      "side": "right",
+      "finger": 1,
+      "frame": 555,
+      "id": 15,
+      "tag": "test"
+    },
+    {
+      "slot": 42949,
+      "dataset": "taccap-g1/taccap-g1-arrange-tabletop-items",
+      "episode": 904,
+      "side": "left",
+      "finger": 1,
+      "frame": 787,
+      "id": 16,
+      "tag": "test"
+    },
+    {
+      "slot": 279022,
+      "dataset": "taccap-g1/taccap-g1-plug-the-charger-into-the-power-strip",
+      "episode": 142,
+      "side": "left",
+      "finger": 1,
+      "frame": 435,
+      "id": 17,
+      "tag": "test"
+    },
+    {
+      "slot": 197036,
+      "dataset": "taccap-g1/taccap-g1-open-folded-towel",
+      "episode": 540,
+      "side": "right",
+      "finger": 1,
+      "frame": 1927,
+      "id": 18,
+      "tag": "test"
+    },
+    {
+      "slot": 93618,
+      "dataset": "taccap-g1/taccap-g1-compare-elastomer-hardness",
+      "episode": 538,
+      "side": "right",
+      "finger": 1,
+      "frame": 575,
+      "id": 19,
+      "tag": "test"
+    },
+    {
+      "slot": 114076,
+      "dataset": "taccap-g1/taccap-g1-fold-garment",
+      "episode": 361,
+      "side": "right",
+      "finger": 0,
+      "frame": 2003,
+      "id": 20,
+      "tag": "test"
+    },
+    {
+      "slot": 67761,
+      "dataset": "taccap-g1/taccap-g1-check-connector-seating",
+      "episode": 1537,
+      "side": "left",
+      "finger": 0,
+      "frame": 327,
+      "id": 21,
+      "tag": "test"
+    },
+    {
+      "slot": 109127,
+      "dataset": "taccap-g1/taccap-g1-flip-bound-document",
+      "episode": 985,
+      "side": "right",
+      "finger": 0,
+      "frame": 1379,
+      "id": 22,
+      "tag": "test"
+    },
+    {
+      "slot": 271953,
+      "dataset": "taccap-g1/taccap-g1-place-washer-with-tweezers",
+      "episode": 1433,
+      "side": "left",
+      "finger": 1,
+      "frame": 163,
+      "id": 23,
+      "tag": "test"
+    },
+    {
+      "slot": 114536,
+      "dataset": "taccap-g1/taccap-g1-fold-garment",
+      "episode": 728,
+      "side": "left",
+      "finger": 1,
+      "frame": 2343,
+      "id": 24,
+      "tag": "test"
+    },
+    {
+      "slot": 411914,
+      "dataset": "taccap-g1/taccap-g1-stapler-using",
+      "episode": 124,
+      "side": "left",
+      "finger": 0,
+      "frame": 4443,
+      "id": 25,
+      "tag": "test"
+    },
+    {
+      "slot": 245503,
+      "dataset": "taccap-g1/taccap-g1-pick-up-marshmallows",
+      "episode": 136,
+      "side": "right",
+      "finger": 1,
+      "frame": 3335,
+      "id": 26,
+      "tag": "test"
+    },
+    {
+      "slot": 145897,
+      "dataset": "taccap-g1/taccap-g1-insert-hook-assembly",
+      "episode": 1513,
+      "side": "left",
+      "finger": 1,
+      "frame": 307,
+      "id": 27,
+      "tag": "test"
+    },
+    {
+      "slot": 363789,
+      "dataset": "taccap-g1/taccap-g1-snap-storage-box-latches-b",
+      "episode": 2156,
+      "side": "right",
+      "finger": 0,
+      "frame": 643,
+      "id": 28,
+      "tag": "test"
+    },
+    {
+      "slot": 362917,
+      "dataset": "taccap-g1/taccap-g1-snap-storage-box-latches-b",
+      "episode": 1495,
+      "side": "right",
+      "finger": 0,
+      "frame": 907,
+      "id": 29,
+      "tag": "test"
+    },
+    {
+      "slot": 279622,
+      "dataset": "taccap-g1/taccap-g1-plug-the-charger-into-the-power-strip",
+      "episode": 357,
+      "side": "left",
+      "finger": 1,
+      "frame": 599,
+      "id": 30,
+      "tag": "test"
+    },
+    {
+      "slot": 440450,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 1429,
+      "side": "right",
+      "finger": 1,
+      "frame": 443,
+      "id": 31,
+      "tag": "test"
+    },
+    {
+      "slot": 267599,
+      "dataset": "taccap-g1/taccap-g1-place-washer-onto-stud",
+      "episode": 861,
+      "side": "right",
+      "finger": 1,
+      "frame": 711,
+      "id": 32,
+      "tag": "test"
+    },
+    {
+      "slot": 385936,
+      "dataset": "taccap-g1/taccap-g1-sort-snacks",
+      "episode": 23,
+      "side": "right",
+      "finger": 0,
+      "frame": 2011,
+      "id": 33,
+      "tag": "test"
+    },
+    {
+      "slot": 258069,
+      "dataset": "taccap-g1/taccap-g1-place-food-with-tongs",
+      "episode": 85,
+      "side": "left",
+      "finger": 1,
+      "frame": 2835,
+      "id": 34,
+      "tag": "test"
+    },
+    {
+      "slot": 329907,
+      "dataset": "taccap-g1/taccap-g1-remove-oring",
+      "episode": 1438,
+      "side": "left",
+      "finger": 1,
+      "frame": 451,
+      "id": 35,
+      "tag": "test"
+    },
+    {
+      "slot": 110069,
+      "dataset": "taccap-g1/taccap-g1-flip-bound-document",
+      "episode": 1602,
+      "side": "left",
+      "finger": 0,
+      "frame": 1387,
+      "id": 36,
+      "tag": "test"
+    },
+    {
+      "slot": 361839,
+      "dataset": "taccap-g1/taccap-g1-snap-storage-box-latches-b",
+      "episode": 678,
+      "side": "right",
+      "finger": 0,
+      "frame": 915,
+      "id": 37,
+      "tag": "test"
+    },
+    {
+      "slot": 439404,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 436,
+      "side": "left",
+      "finger": 1,
+      "frame": 55,
+      "id": 38,
+      "tag": "test"
+    },
+    {
+      "slot": 440318,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 1303,
+      "side": "left",
+      "finger": 1,
+      "frame": 1047,
+      "id": 39,
+      "tag": "test"
+    },
+    {
+      "slot": 194620,
+      "dataset": "taccap-g1/taccap-g1-open-cup-lid",
+      "episode": 105,
+      "side": "left",
+      "finger": 0,
+      "frame": 1115,
+      "id": 40,
+      "tag": "test"
+    },
+    {
+      "slot": 440187,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 1179,
+      "side": "left",
+      "finger": 1,
+      "frame": 235,
+      "id": 41,
+      "tag": "test"
+    },
+    {
+      "slot": 39523,
+      "dataset": "taccap-g1/taccap-g1-arrange-skincare-products",
+      "episode": 357,
+      "side": "left",
+      "finger": 1,
+      "frame": 807,
+      "id": 42,
+      "tag": "test"
+    },
+    {
+      "slot": 67269,
+      "dataset": "taccap-g1/taccap-g1-check-connector-seating",
+      "episode": 1183,
+      "side": "left",
+      "finger": 1,
+      "frame": 327,
+      "id": 43,
+      "tag": "test"
+    },
+    {
+      "slot": 439564,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 588,
+      "side": "right",
+      "finger": 0,
+      "frame": 1391,
+      "id": 44,
+      "tag": "test"
+    },
+    {
+      "slot": 41837,
+      "dataset": "taccap-g1/taccap-g1-arrange-skincare-products",
+      "episode": 1940,
+      "side": "right",
+      "finger": 0,
+      "frame": 1711,
+      "id": 45,
+      "tag": "test"
+    },
+    {
+      "slot": 17105,
+      "dataset": "taccap-g1/taccap-g1-arrange-desk-items",
+      "episode": 1161,
+      "side": "left",
+      "finger": 0,
+      "frame": 499,
+      "id": 46,
+      "tag": "test"
+    },
+    {
+      "slot": 329637,
+      "dataset": "taccap-g1/taccap-g1-remove-oring",
+      "episode": 1240,
+      "side": "left",
+      "finger": 1,
+      "frame": 939,
+      "id": 47,
+      "tag": "test"
+    },
+    {
+      "slot": 268374,
+      "dataset": "taccap-g1/taccap-g1-place-washer-onto-stud",
+      "episode": 1545,
+      "side": "left",
+      "finger": 1,
+      "frame": 827,
+      "id": 48,
+      "tag": "test"
+    },
+    {
+      "slot": 432277,
+      "dataset": "taccap-g1/taccap-g1-turn-on-and-turn-down-desk-lamp",
+      "episode": 17,
+      "side": "right",
+      "finger": 0,
+      "frame": 483,
+      "id": 49,
+      "tag": "test"
+    },
+    {
+      "slot": 203999,
+      "dataset": "taccap-g1/taccap-g1-operate-shoe-box-a",
+      "episode": 115,
+      "side": "left",
+      "finger": 0,
+      "frame": 3131,
+      "id": 50,
+      "tag": "test"
+    },
+    {
+      "slot": 330566,
+      "dataset": "taccap-g1/taccap-g1-remove-oring",
+      "episode": 1921,
+      "side": "left",
+      "finger": 0,
+      "frame": 639,
+      "id": 51,
+      "tag": "test"
+    },
+    {
+      "slot": 328529,
+      "dataset": "taccap-g1/taccap-g1-remove-oring",
+      "episode": 428,
+      "side": "left",
+      "finger": 0,
+      "frame": 971,
+      "id": 52,
+      "tag": "test"
+    },
+    {
+      "slot": 146771,
+      "dataset": "taccap-g1/taccap-g1-insert-jst-connector",
+      "episode": 180,
+      "side": "left",
+      "finger": 0,
+      "frame": 491,
+      "id": 53,
+      "tag": "test"
+    },
+    {
+      "slot": 38046,
+      "dataset": "taccap-g1/taccap-g1-arrange-pens-sticky-notes",
+      "episode": 176,
+      "side": "left",
+      "finger": 0,
+      "frame": 1015,
+      "id": 54,
+      "tag": "test"
+    },
+    {
+      "slot": 141879,
+      "dataset": "taccap-g1/taccap-g1-insert-divider",
+      "episode": 731,
+      "side": "right",
+      "finger": 0,
+      "frame": 547,
+      "id": 55,
+      "tag": "test"
+    },
+    {
+      "slot": 42564,
+      "dataset": "taccap-g1/taccap-g1-arrange-tabletop-items",
+      "episode": 537,
+      "side": "left",
+      "finger": 0,
+      "frame": 1011,
+      "id": 56,
+      "tag": "test"
+    },
+    {
+      "slot": 355993,
+      "dataset": "taccap-g1/taccap-g1-snap-plastic-buckle",
+      "episode": 209,
+      "side": "right",
+      "finger": 0,
+      "frame": 1047,
+      "id": 57,
+      "tag": "test"
+    },
+    {
+      "slot": 442900,
+      "dataset": "taccap-g1/taccap-g1-wipe-phone-move-case-edge",
+      "episode": 99,
+      "side": "right",
+      "finger": 0,
+      "frame": 1139,
+      "id": 58,
+      "tag": "test"
+    },
+    {
+      "slot": 158980,
+      "dataset": "taccap-g1/taccap-g1-install-compression-spring",
+      "episode": 26,
+      "side": "right",
+      "finger": 1,
+      "frame": 1239,
+      "id": 59,
+      "tag": "test"
+    },
+    {
+      "slot": 256704,
+      "dataset": "taccap-g1/taccap-g1-place-egg-into-egg-tray",
+      "episode": 184,
+      "side": "right",
+      "finger": 1,
+      "frame": 2967,
+      "id": 60,
+      "tag": "test"
+    },
+    {
+      "slot": 148915,
+      "dataset": "taccap-g1/taccap-g1-insert-jst-connector",
+      "episode": 2817,
+      "side": "right",
+      "finger": 0,
+      "frame": 447,
+      "id": 61,
+      "tag": "test"
+    },
+    {
+      "slot": 261748,
+      "dataset": "taccap-g1/taccap-g1-place-paper-cup",
+      "episode": 262,
+      "side": "left",
+      "finger": 1,
+      "frame": 1531,
+      "id": 62,
+      "tag": "test"
+    },
+    {
+      "slot": 144751,
+      "dataset": "taccap-g1/taccap-g1-insert-hook-assembly",
+      "episode": 750,
+      "side": "right",
+      "finger": 0,
+      "frame": 1879,
+      "id": 63,
+      "tag": "test"
+    },
+    {
+      "slot": 330441,
+      "dataset": "taccap-g1/taccap-g1-remove-oring",
+      "episode": 1830,
+      "side": "right",
+      "finger": 0,
+      "frame": 247,
+      "id": 64,
+      "tag": "test"
+    },
+    {
+      "slot": 435049,
+      "dataset": "taccap-g1/taccap-g1-unplug-usb-cable-from-port",
+      "episode": 323,
+      "side": "left",
+      "finger": 0,
+      "frame": 151,
+      "id": 65,
+      "tag": "test"
+    },
+    {
+      "slot": 17179,
+      "dataset": "taccap-g1/taccap-g1-arrange-desk-items",
+      "episode": 1202,
+      "side": "right",
+      "finger": 1,
+      "frame": 1903,
+      "id": 66,
+      "tag": "test"
+    },
+    {
+      "slot": 109911,
+      "dataset": "taccap-g1/taccap-g1-flip-bound-document",
+      "episode": 1499,
+      "side": "right",
+      "finger": 0,
+      "frame": 911,
+      "id": 67,
+      "tag": "test"
+    },
+    {
+      "slot": 278951,
+      "dataset": "taccap-g1/taccap-g1-plug-the-charger-into-the-power-strip",
+      "episode": 117,
+      "side": "right",
+      "finger": 1,
+      "frame": 503,
+      "id": 68,
+      "tag": "test"
+    },
+    {
+      "slot": 172803,
+      "dataset": "taccap-g1/taccap-g1-loosen-cable-gland",
+      "episode": 1507,
+      "side": "left",
+      "finger": 0,
+      "frame": 375,
+      "id": 69,
+      "tag": "test"
+    },
+    {
+      "slot": 345128,
+      "dataset": "taccap-g1/taccap-g1-scoop-seasoning",
+      "episode": 73,
+      "side": "left",
+      "finger": 1,
+      "frame": 159,
+      "id": 70,
+      "tag": "test"
+    },
+    {
+      "slot": 141782,
+      "dataset": "taccap-g1/taccap-g1-insert-divider",
+      "episode": 674,
+      "side": "left",
+      "finger": 1,
+      "frame": 375,
+      "id": 71,
+      "tag": "test"
+    },
+    {
+      "slot": 217143,
+      "dataset": "taccap-g1/taccap-g1-organize-printing-paper-stack",
+      "episode": 48,
+      "side": "left",
+      "finger": 0,
+      "frame": 2075,
+      "id": 72,
+      "tag": "test"
+    },
+    {
+      "slot": 95096,
+      "dataset": "taccap-g1/taccap-g1-compare-elastomer-hardness",
+      "episode": 1338,
+      "side": "left",
+      "finger": 1,
+      "frame": 211,
+      "id": 73,
+      "tag": "test"
+    },
+    {
+      "slot": 253685,
+      "dataset": "taccap-g1/taccap-g1-place-cosmetic-bottles-into-rack",
+      "episode": 10,
+      "side": "right",
+      "finger": 0,
+      "frame": 4127,
+      "id": 74,
+      "tag": "test"
+    },
+    {
+      "slot": 268292,
+      "dataset": "taccap-g1/taccap-g1-place-washer-onto-stud",
+      "episode": 1473,
+      "side": "right",
+      "finger": 1,
+      "frame": 1023,
+      "id": 75,
+      "tag": "test"
+    },
+    {
+      "slot": 328248,
+      "dataset": "taccap-g1/taccap-g1-remove-oring",
+      "episode": 222,
+      "side": "left",
+      "finger": 0,
+      "frame": 1139,
+      "id": 76,
+      "tag": "test"
+    },
+    {
+      "slot": 148092,
+      "dataset": "taccap-g1/taccap-g1-insert-jst-connector",
+      "episode": 1805,
+      "side": "right",
+      "finger": 1,
+      "frame": 503,
+      "id": 77,
+      "tag": "test"
+    },
+    {
+      "slot": 43260,
+      "dataset": "taccap-g1/taccap-g1-arrange-tabletop-items",
+      "episode": 1201,
+      "side": "right",
+      "finger": 1,
+      "frame": 707,
+      "id": 78,
+      "tag": "test"
+    },
+    {
+      "slot": 144565,
+      "dataset": "taccap-g1/taccap-g1-insert-hook-assembly",
+      "episode": 626,
+      "side": "left",
+      "finger": 1,
+      "frame": 387,
+      "id": 79,
+      "tag": "test"
+    },
+    {
+      "slot": 109700,
+      "dataset": "taccap-g1/taccap-g1-flip-bound-document",
+      "episode": 1360,
+      "side": "left",
+      "finger": 0,
+      "frame": 1503,
+      "id": 80,
+      "tag": "test"
+    },
+    {
+      "slot": 361618,
+      "dataset": "taccap-g1/taccap-g1-snap-storage-box-latches-b",
+      "episode": 510,
+      "side": "left",
+      "finger": 0,
+      "frame": 863,
+      "id": 81,
+      "tag": "test"
+    },
+    {
+      "slot": 257018,
+      "dataset": "taccap-g1/taccap-g1-place-egg-into-egg-tray",
+      "episode": 212,
+      "side": "right",
+      "finger": 1,
+      "frame": 1811,
+      "id": 82,
+      "tag": "test"
+    },
+    {
+      "slot": 281626,
+      "dataset": "taccap-g1/taccap-g1-pour-dirty-water-into-sink",
+      "episode": 0,
+      "side": "right",
+      "finger": 0,
+      "frame": 175,
+      "id": 83,
+      "tag": "test"
+    },
+    {
+      "slot": 440200,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 1191,
+      "side": "left",
+      "finger": 0,
+      "frame": 1507,
+      "id": 84,
+      "tag": "test"
+    },
+    {
+      "slot": 363804,
+      "dataset": "taccap-g1/taccap-g1-snap-storage-box-latches-b",
+      "episode": 2167,
+      "side": "left",
+      "finger": 0,
+      "frame": 323,
+      "id": 85,
+      "tag": "test"
+    },
+    {
+      "slot": 172577,
+      "dataset": "taccap-g1/taccap-g1-loosen-cable-gland",
+      "episode": 1351,
+      "side": "right",
+      "finger": 0,
+      "frame": 679,
+      "id": 86,
+      "tag": "test"
+    },
+    {
+      "slot": 269544,
+      "dataset": "taccap-g1/taccap-g1-place-washer-onto-stud",
+      "episode": 2579,
+      "side": "right",
+      "finger": 1,
+      "frame": 727,
+      "id": 87,
+      "tag": "test"
+    },
+    {
+      "slot": 440969,
+      "dataset": "taccap-g1/taccap-g1-wipe-mirror",
+      "episode": 1921,
+      "side": "left",
+      "finger": 0,
+      "frame": 575,
+      "id": 88,
+      "tag": "test"
+    },
+    {
+      "slot": 149398,
+      "dataset": "taccap-g1/taccap-g1-insert-jst-connector",
+      "episode": 3411,
+      "side": "right",
+      "finger": 0,
+      "frame": 455,
+      "id": 89,
+      "tag": "test"
+    },
+    {
+      "slot": 117088,
+      "dataset": "taccap-g1/taccap-g1-fold-towel",
+      "episode": 93,
+      "side": "right",
+      "finger": 1,
+      "frame": 635,
+      "id": 90,
+      "tag": "test"
+    },
+    {
+      "slot": 291399,
+      "dataset": "taccap-g1/taccap-g1-press-remote-buttons",
+      "episode": 405,
+      "side": "right",
+      "finger": 0,
+      "frame": 1387,
+      "id": 91,
+      "tag": "test"
+    },
+    {
+      "slot": 94822,
+      "dataset": "taccap-g1/taccap-g1-compare-elastomer-hardness",
+      "episode": 1190,
+      "side": "right",
+      "finger": 0,
+      "frame": 507,
+      "id": 92,
+      "tag": "test"
+    },
+    {
+      "slot": 429443,
+      "dataset": "taccap-g1/taccap-g1-tissue-and-soft-pack-organizing",
+      "episode": 307,
+      "side": "right",
+      "finger": 0,
+      "frame": 1263,
+      "id": 93,
+      "tag": "test"
+    },
+    {
+      "slot": 39097,
+      "dataset": "taccap-g1/taccap-g1-arrange-skincare-products",
+      "episode": 66,
+      "side": "right",
+      "finger": 0,
+      "frame": 4487,
+      "id": 94,
+      "tag": "test"
+    },
+    {
+      "slot": 23258,
+      "dataset": "taccap-g1/taccap-g1-arrange-food-packaging-bags",
+      "episode": 296,
+      "side": "left",
+      "finger": 1,
+      "frame": 291,
+      "id": 95,
+      "tag": "test"
+    },
+    {
+      "slot": 479841,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-loosen-cable-gland",
+      "episode": 402,
+      "side": "right",
+      "finger": 1,
+      "frame": 867,
+      "id": 96,
+      "tag": "test"
+    },
+    {
+      "slot": 454381,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 328,
+      "side": "left",
+      "finger": 0,
+      "frame": 159,
+      "id": 97,
+      "tag": "test"
+    },
+    {
+      "slot": 473319,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 568,
+      "side": "left",
+      "finger": 0,
+      "frame": 51,
+      "id": 98,
+      "tag": "test"
+    },
+    {
+      "slot": 482882,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1301,
+      "side": "right",
+      "finger": 0,
+      "frame": 1239,
+      "id": 99,
+      "tag": "test"
+    },
+    {
+      "slot": 477738,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 5949,
+      "side": "right",
+      "finger": 0,
+      "frame": 787,
+      "id": 100,
+      "tag": "test"
+    },
+    {
+      "slot": 481701,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 508,
+      "side": "right",
+      "finger": 0,
+      "frame": 767,
+      "id": 101,
+      "tag": "test"
+    },
+    {
+      "slot": 446388,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-a",
+      "episode": 538,
+      "side": "left",
+      "finger": 0,
+      "frame": 1179,
+      "id": 102,
+      "tag": "test"
+    },
+    {
+      "slot": 477684,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 5834,
+      "side": "right",
+      "finger": 0,
+      "frame": 695,
+      "id": 103,
+      "tag": "test"
+    },
+    {
+      "slot": 445438,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-a",
+      "episode": 184,
+      "side": "right",
+      "finger": 0,
+      "frame": 1543,
+      "id": 104,
+      "tag": "test"
+    },
+    {
+      "slot": 448321,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 185,
+      "side": "right",
+      "finger": 0,
+      "frame": 1147,
+      "id": 105,
+      "tag": "test"
+    },
+    {
+      "slot": 456743,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 2104,
+      "side": "left",
+      "finger": 1,
+      "frame": 167,
+      "id": 106,
+      "tag": "test"
+    },
+    {
+      "slot": 456303,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 1773,
+      "side": "left",
+      "finger": 1,
+      "frame": 411,
+      "id": 107,
+      "tag": "test"
+    },
+    {
+      "slot": 452342,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 752,
+      "side": "left",
+      "finger": 0,
+      "frame": 1299,
+      "id": 108,
+      "tag": "test"
+    },
+    {
+      "slot": 451120,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 94,
+      "side": "left",
+      "finger": 1,
+      "frame": 1431,
+      "id": 109,
+      "tag": "test"
+    },
+    {
+      "slot": 447303,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-a",
+      "episode": 880,
+      "side": "right",
+      "finger": 1,
+      "frame": 727,
+      "id": 110,
+      "tag": "test"
+    },
+    {
+      "slot": 468378,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-b",
+      "episode": 762,
+      "side": "right",
+      "finger": 0,
+      "frame": 267,
+      "id": 111,
+      "tag": "test"
+    },
+    {
+      "slot": 481781,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 562,
+      "side": "right",
+      "finger": 0,
+      "frame": 159,
+      "id": 112,
+      "tag": "test"
+    },
+    {
+      "slot": 479450,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-loosen-cable-gland",
+      "episode": 319,
+      "side": "right",
+      "finger": 0,
+      "frame": 1067,
+      "id": 113,
+      "tag": "test"
+    },
+    {
+      "slot": 476832,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 4020,
+      "side": "right",
+      "finger": 0,
+      "frame": 551,
+      "id": 114,
+      "tag": "test"
+    },
+    {
+      "slot": 472764,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 339,
+      "side": "right",
+      "finger": 1,
+      "frame": 91,
+      "id": 115,
+      "tag": "test"
+    },
+    {
+      "slot": 476089,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 2438,
+      "side": "right",
+      "finger": 1,
+      "frame": 235,
+      "id": 116,
+      "tag": "test"
+    },
+    {
+      "slot": 456447,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 1882,
+      "side": "right",
+      "finger": 1,
+      "frame": 55,
+      "id": 117,
+      "tag": "test"
+    },
+    {
+      "slot": 489173,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-with-tweezers",
+      "episode": 926,
+      "side": "left",
+      "finger": 0,
+      "frame": 1307,
+      "id": 118,
+      "tag": "test"
+    },
+    {
+      "slot": 451403,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 247,
+      "side": "right",
+      "finger": 1,
+      "frame": 647,
+      "id": 119,
+      "tag": "test"
+    },
+    {
+      "slot": 475890,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 2014,
+      "side": "right",
+      "finger": 0,
+      "frame": 651,
+      "id": 120,
+      "tag": "test"
+    },
+    {
+      "slot": 473723,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 735,
+      "side": "left",
+      "finger": 1,
+      "frame": 143,
+      "id": 121,
+      "tag": "test"
+    },
+    {
+      "slot": 482739,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1205,
+      "side": "right",
+      "finger": 0,
+      "frame": 1119,
+      "id": 122,
+      "tag": "test"
+    },
+    {
+      "slot": 476017,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 2284,
+      "side": "left",
+      "finger": 0,
+      "frame": 815,
+      "id": 123,
+      "tag": "test"
+    },
+    {
+      "slot": 482503,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1046,
+      "side": "left",
+      "finger": 0,
+      "frame": 1551,
+      "id": 124,
+      "tag": "test"
+    },
+    {
+      "slot": 476739,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 3822,
+      "side": "right",
+      "finger": 1,
+      "frame": 523,
+      "id": 125,
+      "tag": "test"
+    },
+    {
+      "slot": 474092,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 888,
+      "side": "right",
+      "finger": 1,
+      "frame": 295,
+      "id": 126,
+      "tag": "test"
+    },
+    {
+      "slot": 482496,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1042,
+      "side": "right",
+      "finger": 0,
+      "frame": 811,
+      "id": 127,
+      "tag": "test"
+    },
+    {
+      "slot": 482512,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1052,
+      "side": "left",
+      "finger": 1,
+      "frame": 1423,
+      "id": 128,
+      "tag": "test"
+    },
+    {
+      "slot": 483546,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1747,
+      "side": "right",
+      "finger": 0,
+      "frame": 1087,
+      "id": 129,
+      "tag": "test"
+    },
+    {
+      "slot": 482877,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1298,
+      "side": "right",
+      "finger": 1,
+      "frame": 287,
+      "id": 130,
+      "tag": "test"
+    },
+    {
+      "slot": 487124,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-with-tweezers",
+      "episode": 74,
+      "side": "left",
+      "finger": 1,
+      "frame": 639,
+      "id": 131,
+      "tag": "test"
+    },
+    {
+      "slot": 475226,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 600,
+      "side": "right",
+      "finger": 0,
+      "frame": 1503,
+      "id": 132,
+      "tag": "test"
+    },
+    {
+      "slot": 450058,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 1039,
+      "side": "left",
+      "finger": 0,
+      "frame": 1195,
+      "id": 133,
+      "tag": "test"
+    },
+    {
+      "slot": 465696,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-a",
+      "episode": 554,
+      "side": "right",
+      "finger": 1,
+      "frame": 1019,
+      "id": 134,
+      "tag": "test"
+    },
+    {
+      "slot": 456833,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 2172,
+      "side": "right",
+      "finger": 1,
+      "frame": 395,
+      "id": 135,
+      "tag": "test"
+    },
+    {
+      "slot": 469487,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-a",
+      "episode": 155,
+      "side": "right",
+      "finger": 1,
+      "frame": 1691,
+      "id": 136,
+      "tag": "test"
+    },
+    {
+      "slot": 463696,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-a",
+      "episode": 151,
+      "side": "right",
+      "finger": 0,
+      "frame": 2215,
+      "id": 137,
+      "tag": "test"
+    },
+    {
+      "slot": 479631,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-loosen-cable-gland",
+      "episode": 357,
+      "side": "left",
+      "finger": 1,
+      "frame": 795,
+      "id": 138,
+      "tag": "test"
+    },
+    {
+      "slot": 473365,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 587,
+      "side": "left",
+      "finger": 0,
+      "frame": 119,
+      "id": 139,
+      "tag": "test"
+    },
+    {
+      "slot": 478107,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-loosen-cable-gland",
+      "episode": 34,
+      "side": "left",
+      "finger": 0,
+      "frame": 131,
+      "id": 140,
+      "tag": "test"
+    },
+    {
+      "slot": 464810,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-a",
+      "episode": 375,
+      "side": "left",
+      "finger": 0,
+      "frame": 1675,
+      "id": 141,
+      "tag": "test"
+    },
+    {
+      "slot": 481460,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 346,
+      "side": "left",
+      "finger": 0,
+      "frame": 55,
+      "id": 142,
+      "tag": "test"
+    },
+    {
+      "slot": 475893,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 2020,
+      "side": "left",
+      "finger": 1,
+      "frame": 595,
+      "id": 143,
+      "tag": "test"
+    },
+    {
+      "slot": 454900,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 718,
+      "side": "left",
+      "finger": 1,
+      "frame": 631,
+      "id": 144,
+      "tag": "test"
+    },
+    {
+      "slot": 479237,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-loosen-cable-gland",
+      "episode": 274,
+      "side": "right",
+      "finger": 0,
+      "frame": 535,
+      "id": 145,
+      "tag": "test"
+    },
+    {
+      "slot": 482944,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1343,
+      "side": "right",
+      "finger": 1,
+      "frame": 287,
+      "id": 146,
+      "tag": "test"
+    },
+    {
+      "slot": 454611,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 501,
+      "side": "left",
+      "finger": 1,
+      "frame": 27,
+      "id": 147,
+      "tag": "test"
+    },
+    {
+      "slot": 481618,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 452,
+      "side": "left",
+      "finger": 1,
+      "frame": 387,
+      "id": 148,
+      "tag": "test"
+    },
+    {
+      "slot": 498462,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-oring-b",
+      "episode": 149,
+      "side": "right",
+      "finger": 1,
+      "frame": 1355,
+      "id": 149,
+      "tag": "test"
+    },
+    {
+      "slot": 482723,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1194,
+      "side": "left",
+      "finger": 1,
+      "frame": 447,
+      "id": 150,
+      "tag": "test"
+    },
+    {
+      "slot": 449140,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 588,
+      "side": "right",
+      "finger": 1,
+      "frame": 419,
+      "id": 151,
+      "tag": "test"
+    },
+    {
+      "slot": 450012,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 1017,
+      "side": "right",
+      "finger": 1,
+      "frame": 311,
+      "id": 152,
+      "tag": "test"
+    },
+    {
+      "slot": 454672,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 547,
+      "side": "right",
+      "finger": 1,
+      "frame": 667,
+      "id": 153,
+      "tag": "test"
+    },
+    {
+      "slot": 479802,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-loosen-cable-gland",
+      "episode": 394,
+      "side": "right",
+      "finger": 0,
+      "frame": 51,
+      "id": 154,
+      "tag": "test"
+    },
+    {
+      "slot": 482796,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1243,
+      "side": "left",
+      "finger": 0,
+      "frame": 547,
+      "id": 155,
+      "tag": "test"
+    },
+    {
+      "slot": 466201,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-b",
+      "episode": 80,
+      "side": "right",
+      "finger": 0,
+      "frame": 2779,
+      "id": 156,
+      "tag": "test"
+    },
+    {
+      "slot": 493173,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-oring-a",
+      "episode": 68,
+      "side": "right",
+      "finger": 0,
+      "frame": 1551,
+      "id": 157,
+      "tag": "test"
+    },
+    {
+      "slot": 477103,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 4597,
+      "side": "right",
+      "finger": 0,
+      "frame": 759,
+      "id": 158,
+      "tag": "test"
+    },
+    {
+      "slot": 464854,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-a",
+      "episode": 384,
+      "side": "left",
+      "finger": 0,
+      "frame": 731,
+      "id": 159,
+      "tag": "test"
+    },
+    {
+      "slot": 475278,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 711,
+      "side": "right",
+      "finger": 1,
+      "frame": 339,
+      "id": 160,
+      "tag": "test"
+    },
+    {
+      "slot": 468714,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-b",
+      "episode": 867,
+      "side": "right",
+      "finger": 0,
+      "frame": 1135,
+      "id": 161,
+      "tag": "test"
+    },
+    {
+      "slot": 450489,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 1251,
+      "side": "left",
+      "finger": 0,
+      "frame": 931,
+      "id": 162,
+      "tag": "test"
+    },
+    {
+      "slot": 452363,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 764,
+      "side": "right",
+      "finger": 1,
+      "frame": 487,
+      "id": 163,
+      "tag": "test"
+    },
+    {
+      "slot": 493393,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-oring-a",
+      "episode": 134,
+      "side": "right",
+      "finger": 1,
+      "frame": 559,
+      "id": 164,
+      "tag": "test"
+    },
+    {
+      "slot": 477621,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 5700,
+      "side": "right",
+      "finger": 0,
+      "frame": 415,
+      "id": 165,
+      "tag": "test"
+    },
+    {
+      "slot": 489856,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-with-tweezers",
+      "episode": 1210,
+      "side": "left",
+      "finger": 0,
+      "frame": 1915,
+      "id": 166,
+      "tag": "test"
+    },
+    {
+      "slot": 499094,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-wire-harness",
+      "episode": 19,
+      "side": "right",
+      "finger": 0,
+      "frame": 1327,
+      "id": 167,
+      "tag": "test"
+    },
+    {
+      "slot": 456242,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 1727,
+      "side": "left",
+      "finger": 1,
+      "frame": 575,
+      "id": 168,
+      "tag": "test"
+    },
+    {
+      "slot": 494963,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-oring-a",
+      "episode": 603,
+      "side": "right",
+      "finger": 0,
+      "frame": 1203,
+      "id": 169,
+      "tag": "test"
+    },
+    {
+      "slot": 473865,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 794,
+      "side": "right",
+      "finger": 0,
+      "frame": 759,
+      "id": 170,
+      "tag": "test"
+    },
+    {
+      "slot": 472717,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 319,
+      "side": "left",
+      "finger": 1,
+      "frame": 195,
+      "id": 171,
+      "tag": "test"
+    },
+    {
+      "slot": 490783,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-press-rubber-plug",
+      "episode": 64,
+      "side": "left",
+      "finger": 0,
+      "frame": 683,
+      "id": 172,
+      "tag": "test"
+    },
+    {
+      "slot": 472743,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 330,
+      "side": "right",
+      "finger": 1,
+      "frame": 919,
+      "id": 173,
+      "tag": "test"
+    },
+    {
+      "slot": 446902,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-a",
+      "episode": 730,
+      "side": "left",
+      "finger": 0,
+      "frame": 235,
+      "id": 174,
+      "tag": "test"
+    },
+    {
+      "slot": 449617,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 822,
+      "side": "left",
+      "finger": 1,
+      "frame": 1355,
+      "id": 175,
+      "tag": "test"
+    },
+    {
+      "slot": 473298,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-compression-spring-b",
+      "episode": 559,
+      "side": "left",
+      "finger": 0,
+      "frame": 971,
+      "id": 176,
+      "tag": "test"
+    },
+    {
+      "slot": 451655,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 382,
+      "side": "left",
+      "finger": 1,
+      "frame": 1535,
+      "id": 177,
+      "tag": "test"
+    },
+    {
+      "slot": 453925,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-pen-set",
+      "episode": 1605,
+      "side": "right",
+      "finger": 1,
+      "frame": 823,
+      "id": 178,
+      "tag": "test"
+    },
+    {
+      "slot": 487645,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-with-tweezers",
+      "episode": 291,
+      "side": "right",
+      "finger": 1,
+      "frame": 1243,
+      "id": 179,
+      "tag": "test"
+    },
+    {
+      "slot": 483726,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-operate-tape-measure",
+      "episode": 1868,
+      "side": "right",
+      "finger": 1,
+      "frame": 615,
+      "id": 180,
+      "tag": "test"
+    },
+    {
+      "slot": 456341,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-check-connector-seating",
+      "episode": 1802,
+      "side": "right",
+      "finger": 0,
+      "frame": 555,
+      "id": 181,
+      "tag": "test"
+    },
+    {
+      "slot": 449393,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 712,
+      "side": "left",
+      "finger": 1,
+      "frame": 279,
+      "id": 182,
+      "tag": "test"
+    },
+    {
+      "slot": 486773,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-onto-stud",
+      "episode": 422,
+      "side": "left",
+      "finger": 1,
+      "frame": 347,
+      "id": 183,
+      "tag": "test"
+    },
+    {
+      "slot": 465975,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-insert-locating-pin-b",
+      "episode": 9,
+      "side": "left",
+      "finger": 0,
+      "frame": 979,
+      "id": 184,
+      "tag": "test"
+    },
+    {
+      "slot": 494708,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-remove-oring-a",
+      "episode": 527,
+      "side": "right",
+      "finger": 0,
+      "frame": 71,
+      "id": 185,
+      "tag": "test"
+    },
+    {
+      "slot": 449974,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-b",
+      "episode": 998,
+      "side": "right",
+      "finger": 1,
+      "frame": 1611,
+      "id": 186,
+      "tag": "test"
+    },
+    {
+      "slot": 489038,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-with-tweezers",
+      "episode": 870,
+      "side": "left",
+      "finger": 0,
+      "frame": 983,
+      "id": 187,
+      "tag": "test"
+    },
+    {
+      "slot": 476913,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 4192,
+      "side": "left",
+      "finger": 0,
+      "frame": 531,
+      "id": 188,
+      "tag": "test"
+    },
+    {
+      "slot": 488774,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-place-washer-with-tweezers",
+      "episode": 760,
+      "side": "left",
+      "finger": 0,
+      "frame": 1319,
+      "id": 189,
+      "tag": "test"
+    },
+    {
+      "slot": 477750,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-install-wire-harness",
+      "episode": 5975,
+      "side": "right",
+      "finger": 0,
+      "frame": 35,
+      "id": 190,
+      "tag": "test"
+    },
+    {
+      "slot": 447494,
+      "dataset": "xtac-umi-g1/xtac-umi-g1-arrange-desk-items-a",
+      "episode": 951,
+      "side": "right",
+      "finger": 1,
+      "frame": 1623,
+      "id": 191,
+      "tag": "test"
+    }
+  ]
+}

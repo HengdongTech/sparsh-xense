@@ -1,0 +1,298 @@
+{
+  "samples": 192,
+  "pools": {
+    "taccap-g1": 5289,
+    "xtac-umi-g1": 1828
+  },
+  "methods": {
+    "base": {
+      "n": 192,
+      "total": 21167,
+      "valid": 21084,
+      "moving": 1586,
+      "matched": 1581,
+      "epe": 0.6684976100414045,
+      "p50": 0.2600902713146156,
+      "p95": 1.029830102186219,
+      "miss": 0.033200531208499334,
+      "miss_move": 0.31525851197982346,
+      "extra": 0.5552418595896856,
+      "static": 0.03051131856298787,
+      "false_motion": 0.11797291752154287,
+      "angle": 7.362968468420015,
+      "n_angle": 1271,
+      "zero": 2.1354881368285827,
+      "strength": 77.20442390605281,
+      "mae": 1.5621765842661262,
+      "seam": 1.1578147799266307,
+      "seam_gap": 0.12605990456657745,
+      "seam_ref": 1.0317548753600534,
+      "total_roi_n": 385041,
+      "total_roi_sse": 119583517.0,
+      "total_roi_sum": 4421181.0,
+      "total_miss": 7,
+      "total_extra": 118,
+      "total_n_det": 21252,
+      "total_false_motion": 23,
+      "total_static": 19496,
+      "psnr": 38.69731803477619,
+      "roi_mae": 11.48236421575884,
+      "roi_psnr": 23.209160154064016,
+      "small": [
+        1066,
+        1065,
+        0.4301546201524329
+      ],
+      "large": [
+        520,
+        516,
+        1.160426455451782
+      ]
+    },
+    "cnn": {
+      "n": 192,
+      "total": 21167,
+      "valid": 21084,
+      "moving": 1586,
+      "matched": 1581,
+      "epe": 0.5433034775629474,
+      "p50": 0.2354323061304709,
+      "p95": 0.8952605224092095,
+      "miss": 0.042686397268070574,
+      "miss_move": 0.31525851197982346,
+      "extra": 0.4476275738585497,
+      "static": 0.04724251806113139,
+      "false_motion": 0.1487637221709244,
+      "angle": 6.506506115032357,
+      "n_angle": 1321,
+      "zero": 2.1354881368285827,
+      "strength": 76.94690038579382,
+      "mae": 1.456925908414026,
+      "seam": 1.1345918223782308,
+      "seam_gap": 0.10283694701817742,
+      "seam_ref": 1.0317548753600534,
+      "total_roi_n": 385041,
+      "total_roi_sse": 98265311.0,
+      "total_roi_sum": 3862323.0,
+      "total_miss": 9,
+      "total_extra": 95,
+      "total_n_det": 21223,
+      "total_false_motion": 29,
+      "total_static": 19494,
+      "psnr": 39.351713225799045,
+      "roi_mae": 10.03093956228038,
+      "roi_psnr": 24.061871044672568,
+      "small": [
+        1066,
+        1064,
+        0.35710468535578366
+      ],
+      "large": [
+        520,
+        517,
+        0.9265056340589283
+      ]
+    },
+    "lowfloat": {
+      "n": 192,
+      "total": 21167,
+      "valid": 21084,
+      "moving": 1586,
+      "matched": 1578,
+      "epe": 0.6503567606460559,
+      "p50": 0.2573984510714317,
+      "p95": 1.0721867124828233,
+      "miss": 0.042686397268070574,
+      "miss_move": 0.5044136191677175,
+      "extra": 0.5599736482989036,
+      "static": 0.029207348968889067,
+      "false_motion": 0.1333538493101503,
+      "angle": 7.493129360146853,
+      "n_angle": 1277,
+      "zero": 2.1354881368285827,
+      "strength": 77.24441494413703,
+      "mae": 1.5641859900206327,
+      "seam": 1.1559753396339727,
+      "seam_gap": 0.1242204642739193,
+      "seam_ref": 1.0317548753600534,
+      "total_roi_n": 385041,
+      "total_roi_sse": 117139390.0,
+      "total_roi_sum": 4389606.0,
+      "total_miss": 9,
+      "total_extra": 119,
+      "total_n_det": 21251,
+      "total_false_motion": 26,
+      "total_static": 19497,
+      "psnr": 38.73824170535836,
+      "roi_mae": 11.40035996166642,
+      "roi_psnr": 23.298843793343543,
+      "small": [
+        1066,
+        1064,
+        0.3757770519399599
+      ],
+      "large": [
+        520,
+        514,
+        1.2187474417030326
+      ]
+    }
+  },
+  "pairs": {
+    "all": {
+      "cnn": {
+        "n": 1578,
+        "base": 0.6277694069605888,
+        "other": 0.5436098702327601,
+        "delta": -0.0841595367278288,
+        "ci95": [
+          -0.15036798489044378,
+          -0.0305994826888897
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 54,
+        "other_wins": 43,
+        "base_wins": 11,
+        "ties": 0,
+        "episode_mean_delta": -0.03939183553018725
+      },
+      "lowfloat": {
+        "n": 1577,
+        "base": 0.6353988779392877,
+        "other": 0.6504040994395449,
+        "delta": 0.015005221500257016,
+        "ci95": [
+          -0.05885606452952359,
+          0.129047126773586
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 54,
+        "other_wins": 30,
+        "base_wins": 24,
+        "ties": 0,
+        "episode_mean_delta": 0.003909036908985476
+      }
+    },
+    "large": {
+      "cnn": {
+        "n": 515,
+        "base": 1.1384540067171325,
+        "other": 0.9289691163697517,
+        "delta": -0.20948489034738085,
+        "ci95": [
+          -0.38288798234874133,
+          -0.05034027898788301
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 32,
+        "other_wins": 24,
+        "base_wins": 8,
+        "ties": 0,
+        "episode_mean_delta": -0.1232445105638875
+      },
+      "lowfloat": {
+        "n": 514,
+        "base": 1.162855485964535,
+        "other": 1.2187474417030326,
+        "delta": 0.055891955738497666,
+        "ci95": [
+          -0.17867351592025973,
+          0.3657725694047669
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 32,
+        "other_wins": 19,
+        "base_wins": 13,
+        "ties": 0,
+        "episode_mean_delta": -0.04151276031500576
+      }
+    },
+    "common_all": {
+      "cnn": {
+        "n": 1576,
+        "base": 0.6278856554292263,
+        "other": 0.5436115767702677,
+        "delta": -0.0842740786589585,
+        "ci95": [
+          -0.1506946168263782,
+          -0.0305994826888897
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 54,
+        "other_wins": 43,
+        "base_wins": 11,
+        "ties": 0,
+        "episode_mean_delta": -0.03950670471856153
+      },
+      "lowfloat": {
+        "n": 1576,
+        "base": 0.6278856554292263,
+        "other": 0.6429046613552891,
+        "delta": 0.015019005926062885,
+        "ci95": [
+          -0.05885715151045526,
+          0.12910271442291568
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 54,
+        "other_wins": 30,
+        "base_wins": 24,
+        "ties": 0,
+        "episode_mean_delta": 0.003902680462879554
+      }
+    },
+    "common_large": {
+      "cnn": {
+        "n": 513,
+        "base": 1.1408021096139858,
+        "other": 0.9304767342944812,
+        "delta": -0.21032537531950463,
+        "ci95": [
+          -0.38507364851122455,
+          -0.05034027898788301
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 32,
+        "other_wins": 24,
+        "base_wins": 8,
+        "ties": 0,
+        "episode_mean_delta": -0.12362731018181577
+      },
+      "lowfloat": {
+        "n": 513,
+        "base": 1.1408021096139858,
+        "other": 1.1968161140645854,
+        "delta": 0.056014004450599626,
+        "ci95": [
+          -0.17869772021797875,
+          0.3659918210169985
+        ],
+        "bootstrap_valid": 5000,
+        "episodes": 32,
+        "other_wins": 19,
+        "base_wins": 13,
+        "ties": 0,
+        "episode_mean_delta": -0.0415286605499348
+      }
+    }
+  },
+  "plan": {
+    "seed": 20270102,
+    "primary": "lowfloat - base",
+    "secondary": "cnn - base",
+    "sampling": "原 test 中排除原 manifest 全部数据集与序列号组合，frame ≥ 7。每数据族均匀无放回抽 96 条序列，序列内均匀抽一对。",
+    "protocol": "原锚点及 3 帧输入间隔，冻结三组权重，参考邻域残差 ≤ 6 像素。",
+    "analysis": "主要指标为两两共同匹配的运动点 EPE 差，负值有利于对照组。运动 > 0.5 像素，另列 > 2 像素及三方共同点。按序列有放回重抽 5000 次，取点加权差值百分位 95% 区间，排除无共同点的抽样。胜负按序列均值。",
+    "sha256": {
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_study_20270101/manifest.json": "aa9332304ba9f679b621c8cf9468e517d1a440f50606026a679fb2239ae4ba39",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_study_20270101/lowfloat_best.pt": "ffd0c092e9c0c28e2f267a9d8645c2c7605fac282a33bd76fd0330568ce6befb",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_study_20270101/cnn_best.pt": "077d8ce3ab99baca30a20310bea7bdea065dbabdb928916b57c94979eea41d46",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/ssl-run-20261212-tacverse-2ep/split_manifest.json": "fa073c1972bd285cef2c555d4f20c6b22fae8dabeddf1de93a754973dfe215ce",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/selection.json": "048d8add0402ed492a385e9039757ab0ebc2b932aa76532a9d2158208239851e",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/markers.py": "2ed7548b32e9469b3fbf247787bbe652c754db8587cb85d8cac7fd817c7b0cff",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/metrics.py": "b2436c5d8dc41b266de6abd7f3f213135dcc66b7a4e2443cfe97b0b2f73f21ef",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/compare.py": "60beaadfdef63c6f2fb7566bb968eaff9400bd22c9290499c8e679db74de12d8",
+      "/home/holdon/Projects/TacVerse-xtac-umi-g1-head-view/marker_eval_v2_20270101/fresh.py": "d01e24c90274c27f0bb50bb93a78e0f6bc332eb725de6c01e26d2a82f2e1c3a5"
+    }
+  }
+}

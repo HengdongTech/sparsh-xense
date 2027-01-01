@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>卷尺样本 03 · 标记点 71 人工复核</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">TacVerse　/　卷尺样本 03　/　标记点 71</p><h1>黑点位置复核</h1></div>
+    <nav aria-label="工作模式">
+      <button id="annotate" aria-pressed="true">独立标注</button>
+      <button id="review" aria-pressed="false">双人复核</button>
+    </nav>
+  </header>
+  <p id="warning" role="status">正在检查原始帧…</p>
+  <p id="notice" role="alert" hidden></p>
+  <div id="ready" hidden>
+    <section class="tasks" id="actions">
+      <label>标注员代号 <input id="operator" type="text" placeholder="请自定代号" maxlength="36" autocomplete="off"></label>
+      <div class="group">
+        <button id="loadMine">继续自己的标注</button>
+        <input id="mine" type="file" accept=".json" hidden>
+        <button id="download" class="primary">导出标注 JSON</button>
+      </div>
+    </section>
+    <section class="tasks" id="pairs" hidden>
+      <div class="group">
+        <button id="loadA">加载标注 A</button><input type="file" id="fileA" accept=".json" hidden><span id="nameA">未加载</span>
+        <button id="loadB">加载标注 B</button><input type="file" id="fileB" accept=".json" hidden><span id="nameB">未加载</span>
+      </div>
+      <div class="group">
+        <button id="saveCsv" disabled>对比 CSV</button>
+        <button id="saveJson" class="primary" disabled>对比 JSON</button>
+      </div>
+    </section>
+    <div id="summary" hidden></div>
+    <details id="context">
+      <summary>核对黑点身份　·　连续参考视频 0–1407 帧</summary>
+      <div class="videoGrid">
+        <figure>
+          <canvas id="videoAnchor" width="480" height="640" aria-label="第 0 帧指定起点"></canvas>
+          <figcaption>第 0 帧　指定起点</figcaption>
+        </figure>
+        <video id="video" controls playsinline muted preload="none" aria-label="卷尺样本无叠加参考视频"></video>
+        <section>
+          <h2>连续参考视频 <small>20 帧/秒</small></h2>
+          <p id="videoStatus" role="status">首次展开时从本地加载…</p>
+          <fieldset id="videoTools" disabled>
+            <div id="videoTime"></div>
+            <form id="seekForm" class="group" autocomplete="off">
+              <label>帧号 <input id="videoFrame" type="number" value="0" min="0" max="1407" step="1" required></label>
+              <button class="primary">跳转</button>
+            </form>
+            <div class="group">
+              <button id="videoBack">前一帧</button>
+              <button id="videoNext">后一帧</button>
+            </div>
+            <div class="group">
+              <button id="videoStart">回起点</button>
+              <button id="videoTarget">到当前标注帧</button>
+            </div>
+          </fieldset>
+          <p>视频经过有损压缩，播放速度按固定帧率设置。浏览器按时间定位，画面可能偏帧。请只用它核对身份，在下方无损原图上标注坐标。</p>
+        </section>
+      </div>
+    </details>
+    <div class="strip">
+      <div class="frameHeader"><b id="progress"></b><span id="gap"></span></div>
+      <div id="frames" aria-label="帧选择"></div>
+    </div>
+    <div class="workspace">
+      <section class="reference">
+        <h2>起始帧 0 <small>指定起点</small></h2>
+        <div class="reference-body"><canvas width="480" height="640" id="fixed" aria-label="起始黑点位置"></canvas></div>
+        <p>起点坐标　(90.09, 184.05)</p>
+        <p>十字标记指向给定编号的起点。原点在左上角首像素中心，向右为 x 正方向，向下为 y 正方向。</p>
+      </section>
+      <section class="target">
+        <div class="bar">
+          <h2 id="current"></h2>
+          <div class="group">
+            <button id="hide" aria-pressed="false" title="隐藏或显示标记">隐藏标记</button>
+            <button id="out" title="缩小" aria-label="缩小">−</button>
+            <output id="ratio"></output>
+            <button id="in" title="放大" aria-label="放大">＋</button>
+          </div>
+        </div>
+        <div class="canvasBox"><canvas width="960" height="1280" id="image" tabindex="0" aria-label="目标帧，单击指定中心，拖动平移"></canvas></div>
+        <div class="below"><span id="cursor">指向图像查看像素坐标</span><button id="fit">显示全图</button></div>
+      </section>
+      <aside>
+        <section id="manual">
+          <h2>当前判断 <small id="state"></small></h2>
+          <p>能确认是同一黑点时，点选它的中心。看见多个疑似黑点时可选“身份不确定”。</p>
+          <form id="position" autocomplete="off">
+            <label>x<input type="number" id="x" required min="0" max="239" step="any"></label>
+            <label>y<input type="number" id="y" required min="0" max="319" step="any"></label>
+            <button type="submit">设定</button>
+          </form>
+          <div id="statusActions">
+            <button id="occluded">遮挡或不可见 <kbd>O</kbd></button>
+            <button id="uncertain">身份不确定 <kbd>U</kbd></button>
+            <button id="clear">清除此帧 <kbd>Del</kbd></button>
+          </div>
+        </section>
+        <section id="joint" hidden>
+          <h2>当前帧对比</h2>
+          <p class="a" id="detailA"></p>
+          <p class="b" id="detailB"></p>
+          <div id="distance"></div>
+          <p>仅当两人均标为可见时计算位置距离。身份不明确的帧需重新核查，勿用平均位置补齐。</p>
+        </section>
+        <div class="bar paging"><button id="prev">上一帧</button><button id="next" class="primary">下一帧</button></div>
+        <p class="tips"><kbd>J</kbd> / <kbd>K</kbd> 前后切帧　<kbd>−</kbd> / <kbd>+</kbd> 缩放<br>放大后可拖动平移，滚轮也能缩放。<span id="fine"><br>方向键微调 0.25 像素，按住 Shift 微调 1 像素。</span></p>
+      </aside>
+    </div>
+    <section id="results" hidden>
+      <h2>逐帧一致性</h2>
+      <div class="tableWrap"><table>
+        <thead><tr><th>帧号</th><th>标注 A</th><th>标注 B</th><th>状态一致</th><th>两点距离（像素）</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+    <footer id="footer"></footer>
+  </div>
+</main>
+<script src="./frames.js"></script>
+<script src="./logic.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
