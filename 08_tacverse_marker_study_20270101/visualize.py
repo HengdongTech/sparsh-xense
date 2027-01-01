@@ -41,9 +41,9 @@ if all((base/'images'/k/'03.png').exists() for k in order):
     finish('reconstruction03.png')
 if Path('dense.json').exists():
     results=load('dense.json')
-    start(1130,674)
-    title(.036,.927,'03  操作卷尺    /    从起始背景到目标帧的标记点位移',19,True)
-    title(.036,.87,'在连续视频中独立跟踪。箭头以起始位置为原点，长度按实际像素绘制。',12)
+    start(1130,770)
+    title(.036,.937,'03  操作卷尺    /    从起始背景到目标帧的标记点位移',19,True)
+    title(.036,.887,'箭头从起始位置指向最后一帧的黑点位置。下方计数只针对最后一帧。',12)
     for j,k in enumerate(['ref','base','cnn']):
         x=40+j*367
         arr=np.load('dense_base.npy' if k=='ref' else 'dense_'+k+'.npy')
@@ -55,15 +55,24 @@ if Path('dense.json').exists():
         U=p[m]-b[m]
         ax.quiver(b[m,0],b[m,1],U[:,0],U[:,1],angles='xy',scale_units='xy',scale=1,width=.0048,headwidth=3.7,headlength=4.2,color='#123446' if k=='ref' else '#005d62')
         ax.scatter(*b[v&~w].T,marker='x',s=32,lw=1.6,c='#c43931')
-        title(x/W,.80,names[j],13,True)
+        title(x/W,.824,names[j],13,True)
         if k!='ref':
             z=results[k]
             extra=np.array(z['extras'])
             if len(extra):ax.scatter(*extra.T,s=40,facecolors='none',edgecolors='#ffc62a',linewidths=1.35)
-            title(x/W,.1,f"运动点 EPE {z['epe']:.2f} px    未配对候选 {len(extra)} 个",11,True)
-        else:title(x/W,.1,f'可信参考点 {v.sum()} / {len(v)}',11,True)
+            # 黄圈从重建侧全部检测中计数，EPE 仅使用两侧均有效的运动点。
+            paired=int(w.sum())
+            detected=paired+len(extra)
+            title(x/W,.211,f"未配对 {len(extra)} 个  /  检测到 {detected} 个（{z['extra']:.2f}%）",11,True)
+            title(x/W,.169,f"已配对 {paired} 个    ·    EPE {z['epe']:.2f} px（{z['matched']} 点）",11)
+        else:
+            title(x/W,.211,f'可信参考点 {v.sum()} 个  /  起始点 {len(v)} 个',11,True)
+            title(x/W,.169,'EPE 衡量已配对运动点的平均位移误差。',11)
         ax.set(xlim=(-.5,239.5),ylim=(319.5,-.5))
-    title(.036,.035,'黄圈为重建中未配对的候选点，红叉为未匹配的参考点。未配对候选也可能来自图像边缘。',11)
+    title(.036,.097,'黄圈',12,True,'#905d00')
+    title(.098,.097,'重建图中检测到的疑似黑点，未能对应到起始编号。残影、强形变或新进入视野的点都可能产生黄圈。',11)
+    title(.036,.046,'红叉',12,True,'#b92f28')
+    title(.098,.046,'有可信参考轨迹，但在重建图中未找到对应点。两种方法都漏掉了同一个运动点。',11)
     finish('motion03.png')
 start(1120,1130)
 title(.034,.954,'卷积细化前后   /   8 组触觉重建',20,True)
