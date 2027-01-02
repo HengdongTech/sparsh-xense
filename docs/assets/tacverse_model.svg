@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1054" width="1120" height="1054" role="img" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif"><title>触觉位移模型   /   冻结全局编码器，训练局部 CNN 与融合头</title><desc>蓝色为冻结权重，绿色为本次训练参数。B 表示帧对数，N 表示批内所有有效黑点数。</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#627990"/></marker></defs>
+<defs><marker id="amber" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b7751e"/></marker></defs>
+<rect x="1" y="1" width="1118" height="1052" rx="16" fill="#f7fafd" stroke="#e2ebf3" stroke-width="1.7"/>
+<text x="42" y="56" text-anchor="start" fill="#172d43" font-weight="700" font-size="32">触觉位移模型   /   冻结全局编码器，训练局部 CNN 与融合头</text>
+<text x="43" y="94" text-anchor="start" fill="#44586c" font-weight="400" font-size="20">蓝色为冻结权重，绿色为本次训练参数。B 表示帧对数，N 表示批内所有有效黑点数。</text>
+<rect x="42" y="122" width="1036" height="90" rx="14" fill="#18344e" stroke="#18344e" stroke-width="1.7"/>
+<text x="560.0" y="159.0" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">六通道差分图  [B, 6, 320, 240]    ＋    背景黑点起点  [N, 2]</text>
+<text x="560.0" y="189.0" text-anchor="middle" fill="#dfebf6" font-weight="400" font-size="19">按帧编号关联每个黑点与对应图像。训练标签只用于计算损失。</text>
+<path d="M288 212 V254" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M813 212 V254" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="42" y="256" width="492" height="133" rx="14" fill="#ebf3ff" stroke="#789fd4" stroke-width="1.7"/>
+<text x="288.0" y="299.5" text-anchor="middle" fill="#19549a" font-weight="700" font-size="23">C 组 Teacher   ·   冻结</text>
+<text x="288.0" y="329.5" text-anchor="middle" fill="#264a73" font-weight="400" font-size="19">ViT-B/16，12 个 Transformer 块</text>
+<text x="288.0" y="359.5" text-anchor="middle" fill="#264a73" font-weight="400" font-size="19">20 × 15 个图块，每个图块 768 维</text>
+<rect x="558" y="256" width="520" height="133" rx="14" fill="#ffffff" stroke="#b9cbdc" stroke-width="1.7"/>
+<text x="818.0" y="299.5" text-anchor="middle" fill="#172d43" font-weight="700" font-size="23">以背景起点裁剪局部窗口</text>
+<text x="818.0" y="329.5" text-anchor="middle" fill="#44586c" font-weight="400" font-size="19">每个黑点取 32 × 32 × 6 的窗口</text>
+<text x="818.0" y="359.5" text-anchor="middle" fill="#44586c" font-weight="400" font-size="19">附加中心先验和半径，共 8 通道</text>
+<path d="M288 389 V424" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M813 389 V424" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="42" y="426" width="492" height="122" rx="14" fill="#ffffff" stroke="#b9cbdc" stroke-width="1.7"/>
+<text x="288.0" y="464.0" text-anchor="middle" fill="#172d43" font-weight="700" font-size="23">提取起点对应的全局与局部信息</text>
+<text x="288.0" y="494.0" text-anchor="middle" fill="#44586c" font-weight="400" font-size="19">图块均值 768 维，按帧广播到每个点</text>
+<text x="288.0" y="524.0" text-anchor="middle" fill="#44586c" font-weight="400" font-size="19">所在图块、插值特征及位置共 1,540 维</text>
+<rect x="558" y="426" width="520" height="122" rx="14" fill="#e6f6f2" stroke="#4ba797" stroke-width="1.7"/>
+<text x="818.0" y="464.0" text-anchor="middle" fill="#096959" font-weight="700" font-size="23">局部 CNN   ·   52,963 个可训练参数</text>
+<text x="818.0" y="494.0" text-anchor="middle" fill="#22594f" font-weight="400" font-size="19">预测 16 × 16 热图和每格的二维偏移</text>
+<text x="818.0" y="524.0" text-anchor="middle" fill="#22594f" font-weight="400" font-size="19">加权得到局部位移 d  [N, 2]</text>
+<path d="M288 548 V586" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M792 548 V586" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="42" y="588" width="492" height="98" rx="14" fill="#e6f6f2" stroke="#4ba797" stroke-width="1.7"/>
+<text x="288.0" y="629.0" text-anchor="middle" fill="#096959" font-weight="700" font-size="23">场景与起点投影</text>
+<text x="288.0" y="659.0" text-anchor="middle" fill="#22594f" font-weight="400" font-size="19">768 → 64 维　　1,540 → 128 维</text>
+<rect x="558" y="588" width="423" height="98" rx="14" fill="#e6f6f2" stroke="#4ba797" stroke-width="1.7"/>
+<text x="769.5" y="629.0" text-anchor="middle" fill="#096959" font-weight="700" font-size="23">局部投影</text>
+<text x="769.5" y="659.0" text-anchor="middle" fill="#22594f" font-weight="400" font-size="19">热图概率与 d / 16 拼接，258 → 64 维</text>
+<path d="M288 686 V723" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M765 686 V723" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="42" y="725" width="939" height="100" rx="14" fill="#e6f6f2" stroke="#4ba797" stroke-width="1.7"/>
+<text x="511.5" y="767.0" text-anchor="middle" fill="#096959" font-weight="700" font-size="23">融合头   ·   三路投影及读出共 292,522 个可训练参数</text>
+<text x="511.5" y="797.0" text-anchor="middle" fill="#22594f" font-weight="400" font-size="19">拼接为 256 维，经 96 维隐藏层预测二维残差 Δd</text>
+<path d="M510 825 V863" stroke="#627990" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M1030 548 V910 H984" stroke="#b7751e" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#amber)"/>
+<text x="1053" y="710" text-anchor="middle" fill="#924b07" font-weight="700" font-size="25">d</text>
+<rect x="42" y="865" width="939" height="91" rx="14" fill="#18344e" stroke="#18344e" stroke-width="1.7"/>
+<text x="511.5" y="902.5" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="23">逐点预测位移   d + Δd   [N, 2]</text>
+<text x="511.5" y="932.5" text-anchor="middle" fill="#dfebf6" font-weight="400" font-size="19">在预处理图像上，向右为 x 正方向，向下为 y 正方向，单位为 px。</text>
+<text x="43" y="1010" text-anchor="start" fill="#172d43" font-weight="700" font-size="21">训练损失  =  融合位移损失  +  0.5 × 局部位移损失  +  0.15 × 热图交叉熵</text>
+</svg>
