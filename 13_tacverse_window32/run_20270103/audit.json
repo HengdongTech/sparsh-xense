@@ -1,0 +1,27 @@
+{
+  "done": true,
+  "seed": 20270103,
+  "test": {
+    "independent": {
+      "traces": 256,
+      "large_traces": 75,
+      "gt12_traces": 10,
+      "old_max_diff": 0.0,
+      "old_sha256": "2467bcfd1671eb2dd3d4ff4cded83cdbd8e5aa7481cdb588f0d97df9e4ff834c",
+      "targets": "29ab2b9690cac2003425999cb253bb9aafaeb564bed73096dbf42955ba423534",
+      "train_overlap": 0
+    },
+    "holdout": {
+      "traces": 384,
+      "large_traces": 56,
+      "gt12_traces": 11,
+      "old_max_diff": 0.0,
+      "old_sha256": "2467bcfd1671eb2dd3d4ff4cded83cdbd8e5aa7481cdb588f0d97df9e4ff834c",
+      "targets": "f895dc084665b794c99e20d9df14db29b7799f5c14d85dccb3002046d8bced3e",
+      "train_overlap": 0
+    }
+  },
+  "bootstraps": 5000,
+  "weights": "7a124034290d9146d5be3ba8df818327c6d3f80fcd0d967237487ce3f25cac0d",
+  "original_replaced": false
+}

@@ -1,0 +1,42 @@
+{
+  "slots": "b3e5e3fb097cdbd39e38b787bdb2a2ae5209bc0729fbab91de21822eabbc2a32",
+  "pixels": "e1faa5e72471b2913403484619a9d7902079bc3b55db38ae875c095a00c84041",
+  "targets": "e0593b0dbc609087f273437a054b609db90b3d8543bd436ea2c5c0e40e3d4a4e",
+  "pairs": 40176,
+  "tasks": 168,
+  "split": {
+    "pairs": {
+      "train": 40176,
+      "val": 448,
+      "holdout": 384,
+      "independent": 256
+    },
+    "sequences": {
+      "train": 16657,
+      "val": 394,
+      "holdout": 384,
+      "independent": 256
+    },
+    "overlaps": {
+      "train-val": 0,
+      "train-holdout": 0,
+      "train-independent": 0,
+      "val-holdout": 0,
+      "val-independent": 0,
+      "holdout-independent": 0
+    }
+  },
+  "panels": {
+    "val": 448,
+    "holdout": 384,
+    "independent": 256
+  },
+  "points": 4554907,
+  "counts": {
+    "0.5": 238638,
+    "2": 44701,
+    "4": 15371,
+    "8": 3188,
+    "12": 467
+  }
+}

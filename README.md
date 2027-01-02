@@ -1,5 +1,11 @@
 # Sparsh-Xense 实验记录
 
+## 2027-01-02 · TacVerse 10% 独立训练局部 CNN
+
+[模型结构与数据流](docs/tacverse_window32.md) · [实验对照与统计](13_tacverse_window32/README.md) · [训练协议](13_tacverse_window32/PROTOCOL.md) · [训练入口](13_tacverse_window32/run.sh)
+
+在固定的 40,176 对输入上独立训练 32×32 CNN。主实验的强变化集大位移误差由 0.785 降至 0.729 px，虚动率由 1.74% 升至 2.22%。超过 12 px 的误差上升，旧权重继续保留。
+
 ## 2027-01-02 · 全局触觉与局部形变融合训练
 
 [10% 样本训练十轮](12_tactile_deformation_fusion/TEN.md) · [模型结构图](docs/tacverse_model.md) · [数据流图](docs/tacverse_data_flow.md)
