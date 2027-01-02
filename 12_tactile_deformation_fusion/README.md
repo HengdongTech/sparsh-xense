@@ -1,8 +1,16 @@
 # 全局触觉与局部形变融合训练
 
-[模型结构图](../docs/tacverse_model.md) · [数据流图](../docs/tacverse_data_flow.md)
-
 **[冻结全局骨干，用 10% 训练帧对训练十轮](TEN.md)** 只更新新初始化的 CNN 和融合头。[全任务标注、短测和全量训练说明](WHOLE.md) 记录数据准备过程。
+
+## 冻结全局 ViT，训练新 CNN 和融合头
+
+[模型图解](../docs/tacverse_model.md) · [训练数据与评估](../docs/tacverse_data_flow.md)
+
+![冻结 C 组 ViT，新 CNN 预测局部位移，融合头预测修正量](../docs/assets/tacverse_model.svg)
+
+![固定抽取 40,176 对训练输入，十轮后比较验证最优和最后一轮](../docs/assets/tacverse_flow.svg)
+
+## 其他实验设置
 
 **[从随机初始化训练整套模型](SCRATCH.md)** 会同时更新全局 ViT、局部 CNN 和融合头。下文介绍冻结两个编码器的对照方案。
 

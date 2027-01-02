@@ -4,6 +4,19 @@
 
 [10% 样本训练十轮](12_tactile_deformation_fusion/TEN.md) · [模型结构图](docs/tacverse_model.md) · [数据流图](docs/tacverse_data_flow.md)
 
+<details>
+<summary>展开查看本次 10% 实验的模型结构与数据流</summary>
+
+冻结 C 组 ViT，训练新的局部 CNN 与融合头。融合头根据全局特征和局部证据修正每个黑点的位移。
+
+![全局 ViT、局部 CNN 与残差融合头](docs/assets/tacverse_model.svg)
+
+本次从 168 个任务中抽取固定的 40,176 对输入，共训练十轮。验证集选轮，两个既有测试子集用于回归检查。
+
+![从原训练分区抽样到位移评估的数据流](docs/assets/tacverse_flow.svg)
+
+</details>
+
 [训练入口与运行说明](12_tactile_deformation_fusion/README.md) · [融合头](12_tactile_deformation_fusion/fusion.py) · [测试](12_tactile_deformation_fusion/test_fusion.py)
 
 [全模型从零训练](12_tactile_deformation_fusion/SCRATCH.md) 使用 TacVerse 的 2,048 对带位移标注的输入，三个模块共同更新。另有冻结 C 组 Sparsh 和局部 CNN、只训练融合头的对照入口。
