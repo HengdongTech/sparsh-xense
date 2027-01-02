@@ -4,7 +4,7 @@
 
 [训练入口与运行说明](12_tactile_deformation_fusion/README.md) · [融合头](12_tactile_deformation_fusion/fusion.py) · [测试](12_tactile_deformation_fusion/test_fusion.py)
 
-本分支冻结 C 组 Sparsh 和 32×32 居中 CNN，训练一个位移修正头。已使用 holdon2 的训练和验证数据各 32 帧核验参数更新及保存重载。正式训练与独立评估待执行。
+[全模型从零训练](12_tactile_deformation_fusion/SCRATCH.md) 使用 TacVerse 的 2,048 对带位移标注的输入，三个模块共同更新。另有冻结 C 组 Sparsh 和局部 CNN、只训练融合头的对照入口。
 
 ## 2027-01-01 · Teacher 表征、滑移识别与接触力估计
 
